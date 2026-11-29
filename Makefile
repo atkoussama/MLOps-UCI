@@ -1,4 +1,4 @@
-.PHONY: install doctor test lint mlflow-server data
+.PHONY: install doctor test lint mlflow-server data fit-proof train snapshot compare clean candidates
 
 install:
 	uv sync --locked
@@ -22,3 +22,24 @@ data:
 	uv run --locked python scripts/make_datasets.py
 	uv run --locked python scripts/make_invalid.py
 	uv run --locked python scripts/data_profile.py
+
+fit-proof:
+	uv run --locked python -m credit_risk_ml.modeling.run --fit-proof
+
+train:
+	uv run --locked python -m credit_risk_ml.modeling.run --candidate A
+
+snapshot:
+	uv run --locked python scripts/snapshot.py reports/snapshots/$(LABEL)
+
+compare:
+	uv run --locked python scripts/compare_runs.py
+
+clean:
+	rm -rf models
+
+candidates:
+	for c in A B C; do \
+	  uv run --locked python -m credit_risk_ml.modeling.run --candidate $$c && \
+	  uv run --locked python scripts/snapshot.py candidates/$$c || exit 1; \
+	done

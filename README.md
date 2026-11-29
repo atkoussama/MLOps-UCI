@@ -116,6 +116,9 @@ make test
 | `make doctor` | vérifie l'environnement |
 | `make test` | lance les tests |
 | `make lint` | vérifie le style du code |
+| `make fit-proof` | vérifie l'absence de fuite |
+| `make train` | entraîne le candidat A et trace le run |
+| `make candidates` | entraîne les candidats A, B et C |
 | `make mlflow-server` | démarre MLflow sur `http://127.0.0.1:5000` |
 
 <p align="right">(<a href="#haut">retour en haut</a>)</p>
@@ -143,7 +146,7 @@ make test
 
 - [x] Squelette du projet
 - [x] Cadrage métier
-- [ ] Données et protocole d'évaluation
+- [x] Données et protocole d'évaluation
 - [ ] Pipeline reproductible et traçabilité
 - [ ] Tests, validation et quality gate
 - [ ] API de prédiction
