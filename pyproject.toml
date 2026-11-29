@@ -1,0 +1,21 @@
+[project]
+name = "credit-risk-ml"
+version = "0.1.0"
+description = "Chaîne MLOps : risque de défaut de paiement carte de crédit"
+readme = "README.md"
+requires-python = "==3.13.*"
+dependencies = [
+    "pandas", "scikit-learn", "mlflow", "dvc", "pandera", "pytest", "httpx",
+    "fastapi", "uvicorn[standard]", "pydantic", "joblib", "pyyaml", "ruff",
+    "prometheus-client", "ucimlrepo",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100

@@ -1,0 +1,18 @@
+.PHONY: install doctor test lint mlflow-server
+
+install:
+	uv sync --locked
+
+doctor:
+	@git --version
+	@uv --version
+	uv run --locked python scripts/doctor.py
+
+test:
+	uv run --locked pytest -q
+
+lint:
+	uv run --locked ruff check .
+
+mlflow-server:
+	uv run --locked mlflow server --host 127.0.0.1 --port 5000 --backend-store-uri sqlite:///mlflow.db
