@@ -1,0 +1,20 @@
+{
+  "identical": true,
+  "checks": {
+    "git_commit": true,
+    "data_sha256": true,
+    "config_sha256": true,
+    "code_sha256": true,
+    "lock_sha256": true,
+    "seed": true,
+    "fit_rows": true,
+    "decision_threshold": true,
+    "model": true,
+    "metrics": true,
+    "probabilities": true,
+    "distinct_run_id": true
+  },
+  "max_probability_difference": 0.0,
+  "run_id_A": "d35787f291314c30bf1a134548f4e4c0",
+  "run_id_B": "85fa3eeb083847df9cc559d7b0835c47"
+}

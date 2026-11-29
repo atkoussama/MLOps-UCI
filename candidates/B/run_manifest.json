@@ -1,0 +1,62 @@
+{
+  "candidate": "B",
+  "created_at": "2026-11-29T19:52:33+00:00",
+  "git_commit": "7fbd7f057455eb528b61c82594ab2299c9271c45",
+  "git_dirty": false,
+  "data_sha256": "52f615df72f2fae3ebc40c83a69e74467b543892d083f2290623bb98a077472d",
+  "config_sha256": "8fefbca1df4b5873d78c05ea4371ebe0beb9b3faaeca4fff42311357b643781b",
+  "code_sha256": "2a058eb39ce3fd1f6841c107a238079f7af06b5346d327a74ceda4a793c1987b",
+  "lock_sha256": "a03e035df0a65f42f58b885a2d8d7fc2b6d62249121c81f98a9a9c69467240f2",
+  "model_sha256": "57c5240553c57c3a7403df646dc1b1bbe8efb3047ccb3b062182b71f1008a1ab",
+  "seed": 42,
+  "fit_rows": 15360,
+  "decision_threshold": 0.18,
+  "features": {
+    "numeric": [
+      "LIMIT_BAL",
+      "AGE",
+      "PAY_0",
+      "PAY_2",
+      "PAY_3",
+      "PAY_4",
+      "PAY_5",
+      "PAY_6",
+      "BILL_AMT1",
+      "BILL_AMT2",
+      "BILL_AMT3",
+      "BILL_AMT4",
+      "BILL_AMT5",
+      "BILL_AMT6",
+      "PAY_AMT1",
+      "PAY_AMT2",
+      "PAY_AMT3",
+      "PAY_AMT4",
+      "PAY_AMT5",
+      "PAY_AMT6"
+    ],
+    "categorical": [
+      "EDUCATION"
+    ]
+  },
+  "model": {
+    "type": "random_forest",
+    "n_estimators": 200,
+    "max_depth": 8,
+    "min_samples_leaf": 20
+  },
+  "metrics": {
+    "threshold": 0.18,
+    "accuracy": 0.7070833333333333,
+    "precision": 0.4057017543859649,
+    "recall": 0.696798493408663,
+    "f1": 0.5128205128205128,
+    "tn": 2654,
+    "fp": 1084,
+    "fn": 322,
+    "tp": 740,
+    "cost_per_client": 0.56125
+  },
+  "model_path": "models/model.joblib",
+  "run_id": "8ec1a867dc1043c7bd8fb96083e27401",
+  "model_uri": "models:/m-3a5423b90e1f48b7aabdfb90cf3969da"
+}
