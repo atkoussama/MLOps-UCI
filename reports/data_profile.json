@@ -1,0 +1,42 @@
+{
+  "data/source/credit_full.csv": {
+    "rows": 30000,
+    "columns": 24,
+    "missing_values": 0,
+    "sha256": "63e0f53f2617f0d5aaef6202779b78d123dc2c8d1d5cdfffa5a7d4ca20823445",
+    "positive_rate": 0.2212
+  },
+  "data/raw/credit.csv": {
+    "rows": 24000,
+    "columns": 25,
+    "missing_values": 0,
+    "sha256": "52f615df72f2fae3ebc40c83a69e74467b543892d083f2290623bb98a077472d",
+    "positive_rate": 0.2212
+  },
+  "data/production/pool.csv": {
+    "rows": 6000,
+    "columns": 25,
+    "missing_values": 0,
+    "sha256": "90f8db9c6011196e6121afe356907740c6916aad12520b1b6d726169127c7c63",
+    "positive_rate": 0.2212
+  },
+  "data/production/week_1.csv": {
+    "rows": 3000,
+    "columns": 24,
+    "missing_values": 0,
+    "sha256": "32fc8b20d7d9834926d3b92edb3fe2224fa64a2e658fb2c397cc597bf580eec1"
+  },
+  "data/production/week_2.csv": {
+    "rows": 3000,
+    "columns": 24,
+    "missing_values": 0,
+    "sha256": "aa7dd4fcb1cf1759b0654490f5b2e21872ba5251412986e8c57d36b3be10ddea"
+  },
+  "data/feedback/labels_week_2.csv": {
+    "rows": 3000,
+    "columns": 3,
+    "missing_values": 0,
+    "sha256": "7246b53a4a57b0fc41a10e1d2b634f486ab15fd32d6df7ce58de0ec4048dfde7",
+    "positive_rate": 0.221
+  }
+}

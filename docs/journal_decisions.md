@@ -8,3 +8,4 @@
 | D4 | 2026-11-29 | A : logistique ; B : random forest ; C : logistique très contrainte | Deep learning | Modèles proportionnés, entraînables en quelques minutes |
 | D5 | 2026-11-29 | Seuil choisi par le coût sur une validation distincte | Seuil fixe 0,5 ou choisi sur le test | 0,5 ignore les coûts ; choisir sur le test serait une fuite |
 | D6 | 2026-11-29 | Données commitées dans Git, empreintes tracées par DVC (`dvc.lock`) | Stockage distant DVC | Clone propre utilisable sans serveur ; jeu petit |
+| D7 | 2026-11-29 | Dérive simulée en semaine 2 : `PAY_0` augmenté de 0 à 2, `LIMIT_BAL` réduit de 30 % | Attendre une dérive réelle | Aucune production réelle ; scénario « ralentissement économique » |
