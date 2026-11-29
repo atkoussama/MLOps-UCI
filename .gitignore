@@ -9,3 +9,4 @@ mlruns/
 mlartifacts/
 models/
 *.log
+reports/snapshots/
