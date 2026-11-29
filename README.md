@@ -1,21 +1,35 @@
 <a id="haut"></a>
 
-# Risque de défaut de paiement sur carte de crédit
+<div align="center">
 
-Une chaîne MLOps traçable, validée et exploitable autour d'un modèle volontairement simple.
+<h1>Risque de défaut de paiement sur carte de crédit</h1>
 
-Projet d'évaluation MLOps (ENSIAS, GL-M326).
+<p>
+  Une chaîne MLOps traçable, validée et exploitable autour d'un modèle volontairement simple.<br>
+  Projet d'évaluation MLOps (ENSIAS, GL-M326)<br><br>
+  <a href="docs/cadrage_metier.md"><strong>Explorer la documentation »</strong></a>
+</p>
 
-## Sommaire
+</div>
 
-- [À propos du projet](#a-propos)
-- [La cible choisie](#cible)
-- [Technologies](#technologies)
-- [Démarrage](#demarrage)
-- [Arborescence](#arborescence)
-- [Avancement](#avancement)
-- [Limites](#limites)
-- [Équipe](#equipe)
+<details>
+  <summary>Sommaire</summary>
+  <ol>
+    <li><a href="#a-propos">À propos du projet</a>
+      <ul>
+        <li><a href="#cible">La cible choisie</a></li>
+        <li><a href="#technologies">Construit avec</a></li>
+      </ul>
+    </li>
+    <li><a href="#demarrage">Démarrage</a></li>
+    <li><a href="#utilisation">Utilisation</a></li>
+    <li><a href="#arborescence">Arborescence</a></li>
+    <li><a href="#avancement">Feuille de route</a></li>
+    <li><a href="#limites">Limites</a></li>
+    <li><a href="#equipe">Équipe</a></li>
+    <li><a href="#remerciements">Remerciements</a></li>
+  </ol>
+</details>
 
 <a id="a-propos"></a>
 
@@ -32,7 +46,7 @@ pouvoir :
 
 <a id="cible"></a>
 
-## La cible choisie
+### La cible choisie
 
 **Problème** : prévoir si un client d'une banque émettrice de cartes fera défaut le mois suivant.
 
@@ -53,10 +67,24 @@ Détails : [cadrage métier](docs/cadrage_metier.md) et
 
 <a id="technologies"></a>
 
-## Technologies
+### Construit avec
 
-Python 3.13, uv, Make, pandas, scikit-learn, MLflow, DVC, Pandera, pytest, ruff, FastAPI,
-Pydantic, Prometheus. Docker, GitHub Actions et Grafana sont prévus.
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![MLflow](https://img.shields.io/badge/MLflow-0194E2?style=for-the-badge&logo=mlflow&logoColor=white)
+![DVC](https://img.shields.io/badge/DVC-13ADC7?style=for-the-badge&logo=dvc&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![Pydantic](https://img.shields.io/badge/Pydantic-E92063?style=for-the-badge&logo=pydantic&logoColor=white)
+![pytest](https://img.shields.io/badge/pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white)
+![Docker (prévu)](https://img.shields.io/badge/Docker_(prévu)-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![GitHub Actions (prévu)](https://img.shields.io/badge/GitHub_Actions_(prévu)-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
+![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=prometheus&logoColor=white)
+![Grafana (prévu)](https://img.shields.io/badge/Grafana_(prévu)-F46800?style=for-the-badge&logo=grafana&logoColor=white)
+
+Aussi : uv, Make, Pandera et ruff.
+
+<p align="right">(<a href="#haut">retour en haut</a>)</p>
 
 <a id="demarrage"></a>
 
@@ -76,7 +104,11 @@ make doctor
 make test
 ```
 
-### Commandes disponibles
+<p align="right">(<a href="#haut">retour en haut</a>)</p>
+
+<a id="utilisation"></a>
+
+## Utilisation
 
 | Commande | Rôle |
 |---|---|
@@ -107,7 +139,7 @@ make test
 
 <a id="avancement"></a>
 
-## Avancement
+## Feuille de route
 
 - [x] Squelette du projet
 - [x] Cadrage métier
@@ -132,9 +164,18 @@ make test
 
 ## Équipe
 
-| Membre | Rôle |
-|---|---|
-| Oussama Ait Elkabir | personne 1 : construire (cadrage, données, pipeline, API, CI) |
-| Akram | personne 2 : exploiter (monitoring, feedback, release) |
+<a href="https://github.com/atkoussama"><img src="https://github.com/atkoussama.png?size=64" width="48" height="48" alt="Photo GitHub d'Oussama" align="middle"></a>&nbsp; <a href="https://github.com/atkoussama"><strong>Oussama Ait Elkabir</strong></a>
+
+<strong>Akram</strong>
+
+<p align="right">(<a href="#haut">retour en haut</a>)</p>
+
+<a id="remerciements"></a>
+
+## Remerciements
+
+- [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients) pour le jeu de données
+- [Best-README-Template](https://github.com/othneildrew/Best-README-Template) pour la structure de ce README
+- [Shields.io](https://shields.io) pour les badges
 
 <p align="right">(<a href="#haut">retour en haut</a>)</p>
