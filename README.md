@@ -147,7 +147,7 @@ make test
 - [x] Squelette du projet
 - [x] Cadrage métier
 - [x] Données et protocole d'évaluation
-- [ ] Pipeline reproductible et traçabilité
+- [x] Pipeline reproductible et traçabilité
 - [ ] Tests, validation et quality gate
 - [ ] API de prédiction
 - [ ] Docker et CI
