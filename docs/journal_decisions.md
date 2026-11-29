@@ -9,3 +9,4 @@
 | D5 | 2026-11-28 | Seuil choisi par le coût sur une validation distincte | Seuil fixe 0,5 ou choisi sur le test | 0,5 ignore les coûts ; choisir sur le test serait une fuite |
 | D6 | 2026-11-29 | Données commitées dans Git, empreintes tracées par DVC (`dvc.lock`) | Stockage distant DVC | Clone propre utilisable sans serveur ; jeu petit |
 | D7 | 2026-11-29 | Dérive simulée en semaine 2 : `PAY_0` augmenté de 0 à 2, `LIMIT_BAL` réduit de 30 % | Attendre une dérive réelle | Aucune production réelle ; scénario « ralentissement économique » |
+| D8 | 2026-11-29 | Seuil retenu pour A : 0,22 (coût minimal sur 3 840 lignes de validation). Coût par client sur le test : 0,629, contre 0,862 au seuil 0,5 et 1,106 pour la baseline | Seuil 0,5 | Recall de 0,242 à 0,646 ; précision et accuracy baissent. Limite : validation unique, estimation bruitée |
