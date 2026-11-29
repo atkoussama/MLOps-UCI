@@ -1,0 +1,2 @@
+min_rows: 20000
+positive_rate: {min: 0.15, max: 0.30}

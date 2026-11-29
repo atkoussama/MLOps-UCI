@@ -1,0 +1,12 @@
+{
+  "threshold": 0.5,
+  "accuracy": 0.77875,
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1": 0.0,
+  "tn": 3738,
+  "fp": 0,
+  "fn": 1062,
+  "tp": 0,
+  "cost_per_client": 1.10625
+}

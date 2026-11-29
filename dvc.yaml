@@ -1,0 +1,34 @@
+stages:
+  validate:
+    cmd: python -m credit_risk_ml.data.validate
+    deps: [data/raw/credit.csv, configs/validation.yaml, credit_risk_ml/data/validate.py]
+    outs:
+      - reports/data_validation.json: {cache: false}
+  prepare:
+    cmd: python -m credit_risk_ml.modeling.stages prepare
+    deps:
+      - data/raw/credit.csv
+      - reports/data_validation.json
+      - configs/train.yaml
+      - credit_risk_ml/modeling/prepare.py
+      - credit_risk_ml/modeling/stages.py
+    outs: [data/processed]
+  train:
+    cmd: python -m credit_risk_ml.modeling.stages train
+    deps: [data/processed, configs/train.yaml, credit_risk_ml/modeling/train.py]
+    outs: [models/model.joblib]
+  evaluate:
+    cmd: python -m credit_risk_ml.modeling.stages evaluate
+    deps: [data/processed, models/model.joblib, configs/train.yaml, credit_risk_ml/modeling/evaluate.py]
+    metrics:
+      - reports/metrics.json: {cache: false}
+  quality_gate:
+    cmd: python -m credit_risk_ml.modeling.quality_gate
+    deps:
+      - reports/metrics.json
+      - models/model.joblib
+      - configs/quality_gate.yaml
+      - quality_gates/baseline_metrics.json
+      - credit_risk_ml/modeling/quality_gate.py
+    outs:
+      - reports/quality_gate_decision.json: {cache: false}

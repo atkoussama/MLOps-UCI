@@ -1,4 +1,4 @@
-.PHONY: install doctor test lint mlflow-server data fit-proof train snapshot compare clean candidates
+.PHONY: install doctor test lint mlflow-server data fit-proof train snapshot compare clean candidates pipeline baseline gate-candidates scenario-accept scenario-reject
 
 install:
 	uv sync --locked
@@ -43,3 +43,22 @@ candidates:
 	  uv run --locked python -m credit_risk_ml.modeling.run --candidate $$c && \
 	  uv run --locked python scripts/snapshot.py candidates/$$c || exit 1; \
 	done
+
+pipeline: test
+	uv run --locked dvc repro
+
+baseline:
+	uv run --locked python -m scripts.baseline
+
+gate-candidates:
+	for c in A B C; do \
+	  uv run --locked python -m credit_risk_ml.modeling.quality_gate --report-only \
+	    --metrics candidates/$$c/metrics.json --model candidates/$$c/model.joblib \
+	    --out candidates/$$c/quality_gate_decision.json || exit 1; \
+	done
+
+scenario-accept:
+	uv run --locked python scripts/save_scenario.py accept
+
+scenario-reject:
+	uv run --locked python scripts/save_scenario.py reject
