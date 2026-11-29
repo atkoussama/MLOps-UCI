@@ -119,6 +119,7 @@ make test
 | `make fit-proof` | vérifie l'absence de fuite |
 | `make train` | entraîne le candidat A et trace le run |
 | `make candidates` | entraîne les candidats A, B et C |
+| `make pipeline` | tests puis pipeline DVC jusqu'au quality gate |
 | `make mlflow-server` | démarre MLflow sur `http://127.0.0.1:5000` |
 
 <p align="right">(<a href="#haut">retour en haut</a>)</p>

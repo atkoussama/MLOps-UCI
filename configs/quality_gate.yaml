@@ -1,0 +1,7 @@
+# Évalué sur le test. Seuils fixés après lecture des résultats de A, avec une marge (décision D9).
+rules:
+  min_recall: 0.60
+  min_precision: 0.33
+  min_f1: 0.44
+  min_f1_gain_over_baseline: 0.40
+  max_cost_per_client: 0.68

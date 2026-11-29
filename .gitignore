@@ -10,3 +10,4 @@ mlartifacts/
 models/
 *.log
 reports/snapshots/
+reports/data_validation_adhoc.json

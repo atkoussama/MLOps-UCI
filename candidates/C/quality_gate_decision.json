@@ -1,0 +1,40 @@
+{
+  "decision": "REJECT",
+  "model_version": "e2236e135ed2400251f574449ba9d2b6b55ab3420c6382d4a5ed33dc8544116d",
+  "checks": [
+    {
+      "rule": "min_recall",
+      "limit": 0.6,
+      "value": 0.4369114877589454,
+      "passed": false
+    },
+    {
+      "rule": "min_precision",
+      "limit": 0.33,
+      "value": 0.58,
+      "passed": true
+    },
+    {
+      "rule": "min_f1",
+      "limit": 0.44,
+      "value": 0.4983888292158969,
+      "passed": true
+    },
+    {
+      "rule": "min_f1_gain_over_baseline",
+      "limit": 0.4,
+      "value": 0.4983888292158969,
+      "passed": true
+    },
+    {
+      "rule": "max_cost_per_client",
+      "limit": 0.68,
+      "value": 0.6929166666666666,
+      "passed": false
+    }
+  ],
+  "reasons": [
+    "min_recall viol\u00e9e : 0.4369 (limite 0.6)",
+    "max_cost_per_client viol\u00e9e : 0.6929 (limite 0.68)"
+  ]
+}
