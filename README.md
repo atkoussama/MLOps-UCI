@@ -166,7 +166,7 @@ make test
 
 <a href="https://github.com/atkoussama"><img src="https://github.com/atkoussama.png?size=64" width="48" height="48" alt="Photo GitHub d'Oussama" align="middle"></a>&nbsp; <a href="https://github.com/atkoussama"><strong>Oussama Ait Elkabir</strong></a>
 
-<a href="https://github.com/Akram-Alm"><img src="https://github.com" width="48" height="48" alt="Photo GitHub d'Akram" align="middle"></a>&nbsp; <a href="https://github.com/Akram-Alm"><strong>Akram AL OUMAMI</strong></a>
+<a href="https://github.com/Akram-Alm"><img src="https://github.com/Akram-Alm.png?size=64" width="48" height="48" alt="Photo GitHub d'Akram" align="middle"></a>&nbsp; <a href="https://github.com/Akram-Alm"><strong>Akram AL OUMAMI</strong></a>
 
 <p align="right">(<a href="#haut">retour en haut</a>)</p>
 
