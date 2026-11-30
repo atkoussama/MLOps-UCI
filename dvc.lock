@@ -1,0 +1,125 @@
+schema: '2.0'
+stages:
+  validate:
+    cmd: python -m credit_risk_ml.data.validate
+    deps:
+    - path: configs/validation.yaml
+      hash: md5
+      md5: 7f9ea781c9724150e9aec1fde3299a54
+      size: 54
+    - path: credit_risk_ml/data/validate.py
+      hash: md5
+      md5: e6a3218227a24e8053d3fd03931f96d3
+      size: 3635
+    - path: data/raw/credit.csv
+      hash: md5
+      md5: c13392dc03eef43b7d9358f1b116319a
+      size: 2293560
+    outs:
+    - path: reports/data_validation.json
+      hash: md5
+      md5: 8699f21c55edebe786b526f956dee456
+      size: 145
+  prepare:
+    cmd: python -m credit_risk_ml.modeling.stages prepare
+    deps:
+    - path: configs/train.yaml
+      hash: md5
+      md5: a9c1da870be76bf5180611a36172f0f6
+      size: 1014
+    - path: credit_risk_ml/modeling/prepare.py
+      hash: md5
+      md5: 7a20e3473114b0b909912210c5e382a7
+      size: 1116
+    - path: credit_risk_ml/modeling/stages.py
+      hash: md5
+      md5: fbbf715b8484025f01cb09c729127124
+      size: 1866
+    - path: data/raw/credit.csv
+      hash: md5
+      md5: c13392dc03eef43b7d9358f1b116319a
+      size: 2293560
+    - path: reports/data_validation.json
+      hash: md5
+      md5: 8699f21c55edebe786b526f956dee456
+      size: 145
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: 328dde9ff4c5ac16bfbb3ff979a412d1.dir
+      size: 2062820
+      nfiles: 3
+  train:
+    cmd: python -m credit_risk_ml.modeling.stages train
+    deps:
+    - path: configs/train.yaml
+      hash: md5
+      md5: a9c1da870be76bf5180611a36172f0f6
+      size: 1014
+    - path: credit_risk_ml/modeling/train.py
+      hash: md5
+      md5: 66192364580b136d841da4563482dd95
+      size: 1300
+    - path: data/processed
+      hash: md5
+      md5: 328dde9ff4c5ac16bfbb3ff979a412d1.dir
+      size: 2062820
+      nfiles: 3
+    outs:
+    - path: models/model.joblib
+      hash: md5
+      md5: 996a68e8ea9ca1c600ab6e535c48f0b7
+      size: 4305
+  evaluate:
+    cmd: python -m credit_risk_ml.modeling.stages evaluate
+    deps:
+    - path: configs/train.yaml
+      hash: md5
+      md5: a9c1da870be76bf5180611a36172f0f6
+      size: 1014
+    - path: credit_risk_ml/modeling/evaluate.py
+      hash: md5
+      md5: d4820aba7503015c14ea284125a3119f
+      size: 2709
+    - path: data/processed
+      hash: md5
+      md5: 328dde9ff4c5ac16bfbb3ff979a412d1.dir
+      size: 2062820
+      nfiles: 3
+    - path: models/model.joblib
+      hash: md5
+      md5: 996a68e8ea9ca1c600ab6e535c48f0b7
+      size: 4305
+    outs:
+    - path: reports/metrics.json
+      hash: md5
+      md5: 780d64b8b03f448b9a0b143131a863e4
+      size: 2802
+  quality_gate:
+    cmd: python -m credit_risk_ml.modeling.quality_gate
+    deps:
+    - path: configs/quality_gate.yaml
+      hash: md5
+      md5: cd842eb1257200657d7afea7fe53cb7f
+      size: 230
+    - path: credit_risk_ml/modeling/quality_gate.py
+      hash: md5
+      md5: 858c7a0a4c9840ab507a46fcb9f82752
+      size: 2448
+    - path: models/model.joblib
+      hash: md5
+      md5: 996a68e8ea9ca1c600ab6e535c48f0b7
+      size: 4305
+    - path: quality_gates/baseline_metrics.json
+      hash: md5
+      md5: 870e275dd0d6edfe6dddb96ec003809a
+      size: 176
+    - path: reports/metrics.json
+      hash: md5
+      md5: 780d64b8b03f448b9a0b143131a863e4
+      size: 2802
+    outs:
+    - path: reports/quality_gate_decision.json
+      hash: md5
+      md5: 594a344ba62bebc816251fb4fc57999d
+      size: 763

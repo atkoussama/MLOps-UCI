@@ -149,7 +149,7 @@ make test
 - [x] Cadrage métier
 - [x] Données et protocole d'évaluation
 - [x] Pipeline reproductible et traçabilité
-- [ ] Tests, validation et quality gate
+- [x] Tests, validation et quality gate
 - [ ] API de prédiction
 - [ ] Docker et CI
 - [ ] Monitoring, dérive et feedback
