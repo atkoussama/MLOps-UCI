@@ -155,7 +155,7 @@ make test
 - [x] Pipeline reproductible et traçabilité
 - [x] Tests, validation et quality gate
 - [x] API de prédiction
-- [ ] Docker et CI
+- [x] Docker et CI
 - [ ] Monitoring, dérive et feedback
 - [ ] Release, promotion et rollback
 
