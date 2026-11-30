@@ -1,4 +1,4 @@
-.PHONY: install doctor test lint mlflow-server data fit-proof train snapshot compare clean candidates pipeline baseline gate-candidates scenario-accept scenario-reject register-initial serve openapi demo-predict demo-422
+.PHONY: install doctor test lint mlflow-server data fit-proof train snapshot compare clean candidates pipeline baseline gate-candidates scenario-accept scenario-reject register-initial serve openapi demo-predict demo-422 bundle bundle-reference docker-build docker-run docker-stop docker-smoke
 
 install:
 	uv sync --locked
@@ -81,3 +81,22 @@ demo-422:
 	curl -i -s -X POST http://127.0.0.1:8000/predict \
 	  -H 'Content-Type: application/json' -d '{"champ_inconnu": 1}'
 	@echo
+
+bundle:
+	uv run --locked python -m credit_risk_ml.registry.bundle champion
+
+bundle-reference:
+	uv run --locked python -m credit_risk_ml.registry.bundle reference
+
+docker-build:
+	@test -f serving/bundle/manifest.json || { echo "lancez 'make bundle' d'abord"; exit 1; }
+	docker build -t credit-default-api:local .
+
+docker-run:
+	docker run -d --rm --name credit-api -p 127.0.0.1:8000:8000 credit-default-api:local
+
+docker-stop:
+	docker stop credit-api
+
+docker-smoke:
+	bash scripts/smoke.sh

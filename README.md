@@ -77,8 +77,8 @@ Détails : [cadrage métier](docs/cadrage_metier.md) et
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 ![Pydantic](https://img.shields.io/badge/Pydantic-E92063?style=for-the-badge&logo=pydantic&logoColor=white)
 ![pytest](https://img.shields.io/badge/pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white)
-![Docker (prévu)](https://img.shields.io/badge/Docker_(prévu)-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![GitHub Actions (prévu)](https://img.shields.io/badge/GitHub_Actions_(prévu)-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
 ![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=prometheus&logoColor=white)
 ![Grafana (prévu)](https://img.shields.io/badge/Grafana_(prévu)-F46800?style=for-the-badge&logo=grafana&logoColor=white)
 
@@ -122,6 +122,8 @@ make test
 | `make pipeline` | tests puis pipeline DVC jusqu'au quality gate |
 | `make register-initial` | enregistre le candidat A comme `champion` |
 | `make serve` | démarre l'API sur `http://127.0.0.1:8000` |
+| `make bundle` | exporte le champion pour l'image Docker |
+| `make docker-build` / `make docker-smoke` | construit puis teste le conteneur |
 | `make mlflow-server` | démarre MLflow sur `http://127.0.0.1:5000` |
 
 <p align="right">(<a href="#haut">retour en haut</a>)</p>

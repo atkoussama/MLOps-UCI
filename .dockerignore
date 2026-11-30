@@ -1,0 +1,7 @@
+**
+!pyproject.toml
+!uv.lock
+!credit_risk_ml/**
+!serving/bundle/**
+**/__pycache__
+**/*.pyc
