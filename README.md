@@ -110,6 +110,14 @@ make test
 
 ## Utilisation
 
+**Commande unique du pipeline** (tests, validation, entraînement, quality gate) :
+
+```bash
+make install && make pipeline
+```
+
+Preuves : [matrice](docs/matrice_preuves.md) et [rapport](docs/rapport_final.md).
+
 | Commande | Rôle |
 |---|---|
 | `make install` | installe les dépendances verrouillées |
@@ -132,7 +140,7 @@ make test
 
 ## Arborescence
 
-| Dossier | Contenu prévu |
+| Dossier | Contenu |
 |---|---|
 | `credit_risk_ml/` | code : données, modélisation, API, registre, monitoring |
 | `configs/` | paramètres |
@@ -141,8 +149,9 @@ make test
 | `tests/` | tests automatisés |
 | `candidates/`, `quality_gates/` | modèles candidats et règles d'acceptation |
 | `contracts/` | contrat de l'API |
-| `observability/` | monitoring |
+| `observability/` | monitoring (à venir) |
 | `reports/` | rapports générés |
+| `serving/` | paquet de modèle pour l'image Docker |
 | `docs/` | cadrage, décisions et captures |
 
 <a id="avancement"></a>
@@ -164,7 +173,7 @@ make test
 ## Limites
 
 - Données de 2005 à Taïwan : support pédagogique, **pas un modèle de crédit réel**.
-- La dérive et les labels différés seront **simulés**.
+- La dérive de la semaine 2 et la date des labels sont **simulées**.
 - Les coûts sont des hypothèses.
 - Aucune évaluation d'équité n'a encore été réalisée.
 

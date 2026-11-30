@@ -1,4 +1,4 @@
-.PHONY: install doctor test lint mlflow-server data fit-proof train snapshot compare clean candidates pipeline baseline gate-candidates scenario-accept scenario-reject register-initial serve openapi demo-predict demo-422 bundle bundle-reference docker-build docker-run docker-stop docker-smoke
+.PHONY: install doctor test lint mlflow-server data fit-proof train snapshot compare clean candidates pipeline baseline gate-candidates scenario-accept scenario-reject register-initial serve openapi demo-predict demo-422 bundle bundle-reference docker-build docker-run docker-stop docker-smoke check-handoff-p1
 
 install:
 	uv sync --locked
@@ -100,3 +100,6 @@ docker-stop:
 
 docker-smoke:
 	bash scripts/smoke.sh
+
+check-handoff-p1:
+	uv run --locked python scripts/check_handoff.py
