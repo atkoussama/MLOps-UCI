@@ -1,4 +1,4 @@
-.PHONY: install doctor test lint mlflow-server data fit-proof train snapshot compare clean candidates pipeline baseline gate-candidates scenario-accept scenario-reject
+.PHONY: install doctor test lint mlflow-server data fit-proof train snapshot compare clean candidates pipeline baseline gate-candidates scenario-accept scenario-reject register-initial serve openapi demo-predict demo-422
 
 install:
 	uv sync --locked
@@ -62,3 +62,22 @@ scenario-accept:
 
 scenario-reject:
 	uv run --locked python scripts/save_scenario.py reject
+
+register-initial:
+	uv run --locked python -m credit_risk_ml.registry.register_initial
+
+serve:
+	uv run --locked uvicorn credit_risk_ml.api.app:app --host 127.0.0.1 --port 8000
+
+openapi:
+	uv run --locked python -m scripts.export_openapi
+
+demo-predict:
+	curl -i -s -X POST http://127.0.0.1:8000/predict \
+	  -H 'Content-Type: application/json' -d @contracts/example_request.json
+	@echo
+
+demo-422:
+	curl -i -s -X POST http://127.0.0.1:8000/predict \
+	  -H 'Content-Type: application/json' -d '{"champ_inconnu": 1}'
+	@echo

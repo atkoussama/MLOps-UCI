@@ -120,6 +120,8 @@ make test
 | `make train` | entraîne le candidat A et trace le run |
 | `make candidates` | entraîne les candidats A, B et C |
 | `make pipeline` | tests puis pipeline DVC jusqu'au quality gate |
+| `make register-initial` | enregistre le candidat A comme `champion` |
+| `make serve` | démarre l'API sur `http://127.0.0.1:8000` |
 | `make mlflow-server` | démarre MLflow sur `http://127.0.0.1:5000` |
 
 <p align="right">(<a href="#haut">retour en haut</a>)</p>
@@ -150,7 +152,7 @@ make test
 - [x] Données et protocole d'évaluation
 - [x] Pipeline reproductible et traçabilité
 - [x] Tests, validation et quality gate
-- [ ] API de prédiction
+- [x] API de prédiction
 - [ ] Docker et CI
 - [ ] Monitoring, dérive et feedback
 - [ ] Release, promotion et rollback

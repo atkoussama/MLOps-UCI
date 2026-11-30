@@ -1,0 +1,538 @@
+{
+  "components": {
+    "schemas": {
+      "ClientFeatures": {
+        "additionalProperties": false,
+        "description": "Un client. SEX et MARRIAGE sont volontairement absents (décision D2).",
+        "properties": {
+          "AGE": {
+            "maximum": 100.0,
+            "minimum": 18.0,
+            "title": "Age",
+            "type": "integer"
+          },
+          "BILL_AMT1": {
+            "title": "Bill Amt1",
+            "type": "number"
+          },
+          "BILL_AMT2": {
+            "title": "Bill Amt2",
+            "type": "number"
+          },
+          "BILL_AMT3": {
+            "title": "Bill Amt3",
+            "type": "number"
+          },
+          "BILL_AMT4": {
+            "title": "Bill Amt4",
+            "type": "number"
+          },
+          "BILL_AMT5": {
+            "title": "Bill Amt5",
+            "type": "number"
+          },
+          "BILL_AMT6": {
+            "title": "Bill Amt6",
+            "type": "number"
+          },
+          "EDUCATION": {
+            "maximum": 6.0,
+            "minimum": 0.0,
+            "title": "Education",
+            "type": "integer"
+          },
+          "LIMIT_BAL": {
+            "exclusiveMinimum": 0.0,
+            "title": "Limit Bal",
+            "type": "number"
+          },
+          "PAY_0": {
+            "maximum": 8.0,
+            "minimum": -2.0,
+            "title": "Pay 0",
+            "type": "integer"
+          },
+          "PAY_2": {
+            "maximum": 8.0,
+            "minimum": -2.0,
+            "title": "Pay 2",
+            "type": "integer"
+          },
+          "PAY_3": {
+            "maximum": 8.0,
+            "minimum": -2.0,
+            "title": "Pay 3",
+            "type": "integer"
+          },
+          "PAY_4": {
+            "maximum": 8.0,
+            "minimum": -2.0,
+            "title": "Pay 4",
+            "type": "integer"
+          },
+          "PAY_5": {
+            "maximum": 8.0,
+            "minimum": -2.0,
+            "title": "Pay 5",
+            "type": "integer"
+          },
+          "PAY_6": {
+            "maximum": 8.0,
+            "minimum": -2.0,
+            "title": "Pay 6",
+            "type": "integer"
+          },
+          "PAY_AMT1": {
+            "minimum": 0.0,
+            "title": "Pay Amt1",
+            "type": "number"
+          },
+          "PAY_AMT2": {
+            "minimum": 0.0,
+            "title": "Pay Amt2",
+            "type": "number"
+          },
+          "PAY_AMT3": {
+            "minimum": 0.0,
+            "title": "Pay Amt3",
+            "type": "number"
+          },
+          "PAY_AMT4": {
+            "minimum": 0.0,
+            "title": "Pay Amt4",
+            "type": "number"
+          },
+          "PAY_AMT5": {
+            "minimum": 0.0,
+            "title": "Pay Amt5",
+            "type": "number"
+          },
+          "PAY_AMT6": {
+            "minimum": 0.0,
+            "title": "Pay Amt6",
+            "type": "number"
+          },
+          "row_id": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Row Id"
+          }
+        },
+        "required": [
+          "LIMIT_BAL",
+          "AGE",
+          "EDUCATION",
+          "PAY_0",
+          "PAY_2",
+          "PAY_3",
+          "PAY_4",
+          "PAY_5",
+          "PAY_6",
+          "BILL_AMT1",
+          "BILL_AMT2",
+          "BILL_AMT3",
+          "BILL_AMT4",
+          "BILL_AMT5",
+          "BILL_AMT6",
+          "PAY_AMT1",
+          "PAY_AMT2",
+          "PAY_AMT3",
+          "PAY_AMT4",
+          "PAY_AMT5",
+          "PAY_AMT6"
+        ],
+        "title": "ClientFeatures",
+        "type": "object"
+      },
+      "ErrorBody": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "details": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Details",
+            "type": "array"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "details"
+        ],
+        "title": "ErrorBody",
+        "type": "object"
+      },
+      "Health": {
+        "properties": {
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "Health",
+        "type": "object"
+      },
+      "ModelIdentity": {
+        "properties": {
+          "alias": {
+            "title": "Alias",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "alias",
+          "version"
+        ],
+        "title": "ModelIdentity",
+        "type": "object"
+      },
+      "ModelInfo": {
+        "properties": {
+          "alias": {
+            "title": "Alias",
+            "type": "string"
+          },
+          "data_sha256": {
+            "title": "Data Sha256",
+            "type": "string"
+          },
+          "decision_threshold": {
+            "title": "Decision Threshold",
+            "type": "number"
+          },
+          "gate_decision": {
+            "title": "Gate Decision",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "alias",
+          "version",
+          "run_id",
+          "data_sha256",
+          "gate_decision",
+          "decision_threshold"
+        ],
+        "title": "ModelInfo",
+        "type": "object"
+      },
+      "Prediction": {
+        "properties": {
+          "model": {
+            "$ref": "#/components/schemas/ModelIdentity"
+          },
+          "prediction": {
+            "title": "Prediction",
+            "type": "integer"
+          },
+          "probability": {
+            "title": "Probability",
+            "type": "number"
+          },
+          "row_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Row Id"
+          },
+          "threshold": {
+            "title": "Threshold",
+            "type": "number"
+          }
+        },
+        "required": [
+          "row_id",
+          "prediction",
+          "probability",
+          "threshold",
+          "model"
+        ],
+        "title": "Prediction",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "Risque de défaut de paiement",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Health"
+      }
+    },
+    "/metrics": {
+      "get": {
+        "operationId": "metrics_metrics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Metrics"
+      }
+    },
+    "/model-info": {
+      "get": {
+        "operationId": "model_info_model_info_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelInfo"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Model Info"
+      }
+    },
+    "/predict": {
+      "post": {
+        "operationId": "predict_predict_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClientFeatures"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Prediction"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Predict"
+      }
+    },
+    "/v1/health": {
+      "get": {
+        "operationId": "health_v1_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Health"
+      }
+    },
+    "/v1/metrics": {
+      "get": {
+        "operationId": "metrics_v1_metrics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Metrics"
+      }
+    },
+    "/v1/model-info": {
+      "get": {
+        "operationId": "model_info_v1_model_info_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelInfo"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Model Info"
+      }
+    },
+    "/v1/predict": {
+      "post": {
+        "operationId": "predict_v1_predict_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClientFeatures"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Prediction"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Predict"
+      }
+    }
+  }
+}
