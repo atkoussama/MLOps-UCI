@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-11-30T22:11:11+00:00",
+  "decision": "REFUSED",
+  "alias_changed": false,
+  "reasons": [
+    "aucune version cible : pas d'alias previous et pas de --to valide"
+  ],
+  "champion_version": "1"
+}

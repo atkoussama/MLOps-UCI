@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-11-30T22:10:24+00:00",
+  "decision": "REFUSED",
+  "alias_changed": false,
+  "reasons": [
+    "la version 2 est déjà championne : ce n'est pas un rollback"
+  ],
+  "champion_version": "2"
+}

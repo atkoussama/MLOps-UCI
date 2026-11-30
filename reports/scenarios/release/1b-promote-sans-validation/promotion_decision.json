@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-11-30T22:03:37+00:00",
+  "decision": "REFUSED",
+  "alias_changed": false,
+  "reasons": [
+    "validation humaine requise : make promote APPROVER=\"Prénom Nom\""
+  ],
+  "model_name": "credit-default",
+  "selection_decision": "PROMOTE",
+  "champion_version": "1",
+  "challenger_version": "2",
+  "selection_reasons": [
+    "gain de coût 0.0679 >= 0.02",
+    "variation de recall 0.0508 >= -0.01"
+  ]
+}

@@ -109,3 +109,21 @@ ALIAS ?= champion
 
 register:
 	uv run --locked python -m credit_risk_ml.registry.register $(CANDIDATE) --alias $(ALIAS)
+
+SCENARIO ?=
+export RELEASE_SCENARIO = $(SCENARIO)
+APPROVER ?=
+REASON ?=
+TO ?=
+
+select:
+	uv run --locked python -m credit_risk_ml.registry.selection
+
+promote:
+	uv run --locked python -m credit_risk_ml.registry.promotion --approved-by "$(APPROVER)"
+
+rollback:
+	uv run --locked python -m credit_risk_ml.registry.rollback --reason "$(REASON)" --approved-by "$(APPROVER)" $(if $(TO),--to $(TO),)
+
+release-manifest:
+	uv run --locked python -m credit_risk_ml.registry.manifest
