@@ -103,3 +103,9 @@ docker-smoke:
 
 check-handoff-p1:
 	uv run --locked python scripts/check_handoff.py
+
+CANDIDATE ?= A
+ALIAS ?= champion
+
+register:
+	uv run --locked python -m credit_risk_ml.registry.register $(CANDIDATE) --alias $(ALIAS)

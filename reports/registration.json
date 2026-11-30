@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-11-30T21:30:30+00:00",
+  "candidate": "B",
+  "status": "REGISTERED",
+  "model_name": "credit-default",
+  "version": "2",
+  "alias": "challenger",
+  "model_sha256": "57c5240553c57c3a7403df646dc1b1bbe8efb3047ccb3b062182b71f1008a1ab",
+  "file_sha256": "57c5240553c57c3a7403df646dc1b1bbe8efb3047ccb3b062182b71f1008a1ab",
+  "gate_decision": "ACCEPT",
+  "training_run_id": "8ec1a867dc1043c7bd8fb96083e27401",
+  "registry_run_id": "b70d2ec64ad64c53b5cdcfe56ff3c23a"
+}
