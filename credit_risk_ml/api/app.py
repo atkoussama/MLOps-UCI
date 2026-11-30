@@ -19,7 +19,7 @@ from prometheus_client import (
 )
 from starlette.exceptions import HTTPException
 
-from credit_risk_ml.api.model import load_champion
+from credit_risk_ml.api.model import load_model
 from credit_risk_ml.api.schemas import (
     ClientFeatures,
     ErrorBody,
@@ -43,7 +43,7 @@ def error(status: int, code: str, message: str, details: list | None = None) -> 
     return JSONResponse(status_code=status, content=body.model_dump())
 
 
-def create_app(loader=load_champion) -> FastAPI:
+def create_app(loader=load_model) -> FastAPI:
     registry = CollectorRegistry()
     requests_total = Counter(
         "http_requests_total", "Requêtes HTTP", ["method", "path", "status"], registry=registry

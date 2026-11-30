@@ -1,11 +1,15 @@
 """Chargement du champion depuis le Model Registry (sans réentraînement)."""
 
+import json
 import os
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
+import joblib
 import pandas as pd
 
+from credit_risk_ml.modeling.config import sha256_file
 from credit_risk_ml.registry.common import ALIAS, MODEL_NAME, check_tags, tracking_uri
 
 
@@ -34,3 +38,19 @@ def load_champion() -> LoadedModel:
     threshold = check_tags(tags)  # refus avant même de charger le modèle
     pipeline = mlflow.sklearn.load_model(f"models:/{MODEL_NAME}/{version.version}")
     return LoadedModel(pipeline, str(version.version), tags, threshold)
+
+
+def load_bundle(folder: Path) -> LoadedModel:
+    """Modèle embarqué dans l'image ; refusé si son empreinte ou ses tags sont incohérents."""
+    manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
+    threshold = check_tags(manifest["tags"])
+    model_path = folder / "model.joblib"
+    if sha256_file(model_path) != manifest["file_sha256"]:
+        raise ValueError("Empreinte du modèle différente du manifeste")
+    return LoadedModel(joblib.load(model_path), manifest["version"], manifest["tags"], threshold)
+
+
+def load_model() -> LoadedModel:
+    """MODEL_DIR défini : paquet local (conteneur). Sinon : alias champion du Registry."""
+    folder = os.environ.get("MODEL_DIR")
+    return load_bundle(Path(folder)) if folder else load_champion()

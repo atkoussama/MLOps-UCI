@@ -1,0 +1,36 @@
+name: mlops-ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+        with:
+          version: "0.13.10"
+      - name: Dépendances verrouillées
+        run: uv sync --locked
+      - name: Lint
+        run: uv run --locked ruff check .
+      - name: Tests
+        run: uv run --locked pytest -q --junitxml=reports/junit.xml
+      - name: Rapport de tests
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: junit
+          path: reports/junit.xml
+      - name: Modèle de référence (candidat A, sans promotion)
+        run: uv run --locked python -m credit_risk_ml.registry.bundle reference
+      - name: Image Docker
+        run: docker build -t credit-default-api:local .
+      - name: Smoke test du conteneur
+        run: bash scripts/smoke.sh
