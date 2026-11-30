@@ -1,0 +1,10 @@
+{
+  "status": "PASSED",
+  "rows": 24000,
+  "checks": {
+    "schema": true,
+    "min_rows": true,
+    "positive_rate": true
+  },
+  "errors": []
+}
