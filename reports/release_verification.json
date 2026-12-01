@@ -1,0 +1,38 @@
+{
+  "timestamp": "2026-12-01T18:35:12+00:00",
+  "url": "http://127.0.0.1:8000",
+  "status": "OK",
+  "model_version": "2",
+  "checks": [
+    {
+      "field": "version",
+      "expected": "2",
+      "served": "2",
+      "passed": true
+    },
+    {
+      "field": "run_id",
+      "expected": "8ec1a867dc1043c7bd8fb96083e27401",
+      "served": "8ec1a867dc1043c7bd8fb96083e27401",
+      "passed": true
+    },
+    {
+      "field": "data_sha256",
+      "expected": "52f615df72f2fae3ebc40c83a69e74467b543892d083f2290623bb98a077472d",
+      "served": "52f615df72f2fae3ebc40c83a69e74467b543892d083f2290623bb98a077472d",
+      "passed": true
+    },
+    {
+      "field": "gate_decision",
+      "expected": "ACCEPT",
+      "served": "ACCEPT",
+      "passed": true
+    },
+    {
+      "field": "decision_threshold",
+      "expected": 0.18,
+      "served": 0.18,
+      "passed": true
+    }
+  ]
+}

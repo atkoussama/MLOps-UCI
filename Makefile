@@ -127,3 +127,8 @@ rollback:
 
 release-manifest:
 	uv run --locked python -m credit_risk_ml.registry.manifest
+
+URL ?= http://127.0.0.1:8000
+
+verify-release:
+	uv run --locked python -m credit_risk_ml.registry.verify --url $(URL)

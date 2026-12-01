@@ -26,6 +26,18 @@ def git_head() -> str:
     return result.stdout.strip() if result.returncode == 0 else "unknown"
 
 
+def image_info(tag: str = "credit-default-api:local") -> dict | None:
+    """Identifiant de l'image Docker locale, si Docker est disponible et l'image construite."""
+    try:
+        result = subprocess.run(
+            ["docker", "image", "inspect", tag, "--format", "{{.Id}}"],
+            check=False, capture_output=True, text=True,
+        )
+    except OSError:
+        return None
+    return {"tag": tag, "id": result.stdout.strip()} if result.returncode == 0 else None
+
+
 def build_manifest(client, policy: dict) -> dict:
     aliases = policy["aliases"]
     champion = client.get_model_version_by_alias(MODEL_NAME, aliases["champion"])
@@ -45,7 +57,7 @@ def build_manifest(client, policy: dict) -> dict:
         "policy_sha256": sha256_file(POLICY),
         "previous_version": None,
         "serving_bundle": None,
-        "docker_image": None,  # renseigné lors du packaging (make docker-build)
+        "docker_image": image_info(),  # None tant que make docker-build n'a pas été lancé
     }
     from mlflow.exceptions import MlflowException
 
