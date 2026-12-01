@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-11-30T22:10:34+00:00",
+  "model_name": "credit-default",
+  "decision": "ROLLBACK",
+  "alias_changed": true,
+  "from_version": "2",
+  "to_version": "1",
+  "reason": "recall en semaine 2 sous le seuil",
+  "approved_by": "Akram",
+  "versions_deleted": 0
+}

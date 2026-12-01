@@ -1,0 +1,68 @@
+{
+  "timestamp": "2026-11-30T22:03:14+00:00",
+  "model_name": "credit-default",
+  "policy_sha256": "f7869d16fdcf6e2900dad25ec38bedc808201b123d16d0a917adccdb832497cc",
+  "champion": {
+    "version": "1",
+    "candidate": "A",
+    "model_sha256": "0a2692caabd340e72a6d6d951c42213eca153dcead40099703cd69f8abc34df0",
+    "gate_decision": "ACCEPT",
+    "precision": 0.37568455640744797,
+    "recall": 0.6459510357815442,
+    "f1": 0.47506925207756234,
+    "cost_per_client": 0.6291666666666667,
+    "latency_p50_ms": 7.96,
+    "latency_p95_ms": 9.73
+  },
+  "challenger": {
+    "version": "2",
+    "candidate": "B",
+    "model_sha256": "57c5240553c57c3a7403df646dc1b1bbe8efb3047ccb3b062182b71f1008a1ab",
+    "gate_decision": "ACCEPT",
+    "precision": 0.4057017543859649,
+    "recall": 0.696798493408663,
+    "f1": 0.5128205128205128,
+    "cost_per_client": 0.56125,
+    "latency_p50_ms": 26.44,
+    "latency_p95_ms": 31.2
+  },
+  "decision": "PROMOTE",
+  "reasons": [
+    "gain de coût 0.0679 >= 0.02",
+    "variation de recall 0.0508 >= -0.01"
+  ],
+  "checks": [
+    {
+      "rule": "gate_accept",
+      "limit": "ACCEPT",
+      "value": "ACCEPT",
+      "passed": true
+    },
+    {
+      "rule": "min_recall",
+      "limit": 0.6,
+      "value": 0.696798493408663,
+      "passed": true
+    },
+    {
+      "rule": "min_f1",
+      "limit": 0.46,
+      "value": 0.5128205128205128,
+      "passed": true
+    },
+    {
+      "rule": "max_cost_per_client",
+      "limit": 0.66,
+      "value": 0.56125,
+      "passed": true
+    },
+    {
+      "rule": "max_latency_p95_ms",
+      "limit": 100,
+      "value": 31.2,
+      "passed": true
+    }
+  ],
+  "cost_gain": 0.0679,
+  "recall_gain": 0.0508
+}

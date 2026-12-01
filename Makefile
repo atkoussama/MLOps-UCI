@@ -103,3 +103,32 @@ docker-smoke:
 
 check-handoff-p1:
 	uv run --locked python scripts/check_handoff.py
+
+CANDIDATE ?= A
+ALIAS ?= champion
+
+register:
+	uv run --locked python -m credit_risk_ml.registry.register $(CANDIDATE) --alias $(ALIAS)
+
+SCENARIO ?=
+export RELEASE_SCENARIO = $(SCENARIO)
+APPROVER ?=
+REASON ?=
+TO ?=
+
+select:
+	uv run --locked python -m credit_risk_ml.registry.selection
+
+promote:
+	uv run --locked python -m credit_risk_ml.registry.promotion --approved-by "$(APPROVER)"
+
+rollback:
+	uv run --locked python -m credit_risk_ml.registry.rollback --reason "$(REASON)" --approved-by "$(APPROVER)" $(if $(TO),--to $(TO),)
+
+release-manifest:
+	uv run --locked python -m credit_risk_ml.registry.manifest
+
+URL ?= http://127.0.0.1:8000
+
+verify-release:
+	uv run --locked python -m credit_risk_ml.registry.verify --url $(URL)

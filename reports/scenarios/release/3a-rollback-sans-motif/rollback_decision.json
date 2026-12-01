@@ -1,0 +1,8 @@
+{
+  "timestamp": "2026-11-30T22:10:06+00:00",
+  "decision": "REFUSED",
+  "alias_changed": false,
+  "reasons": [
+    "un rollback exige un motif et un valideur : REASON=\"...\" APPROVER=\"...\""
+  ]
+}

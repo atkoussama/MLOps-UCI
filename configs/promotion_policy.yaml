@@ -1,0 +1,24 @@
+# Politique de release (partie P2). Toute décision de promotion lit ce fichier : rien n'est codé en dur.
+# Les seuils d'éligibilité sont plus stricts que ceux du quality gate :
+#   le gate dit « ce modèle a le droit d'exister » ; l'éligibilité dit « ce modèle peut être servi ».
+model_name: credit-default
+aliases:
+  champion: champion        # version servie par l'API
+  challenger: challenger    # version candidate à la promotion
+  previous: previous        # ancien champion, conservé pour un rollback rapide
+  rolled_back: rolled_back  # version retirée après un rollback (trace, pas d'éligibilité)
+
+eligibility:                # évalué sur le jeu de test du candidat (candidates/<X>/metrics.json)
+  require_gate_accept: true
+  min_recall: 0.60
+  min_f1: 0.46
+  max_cost_per_client: 0.66     # coût métier : FN = 5, FP = 1 (configs/train.yaml)
+  max_latency_p95_ms: 100       # mesuré sur 60 requêtes unitaires ; dépend de la machine
+
+ranking:
+  metric: cost_per_client       # plus bas = meilleur
+
+promotion:
+  minimum_cost_gain: 0.02       # le challenger doit réduire le coût d'au moins 0.02 par client
+  minimum_recall_gain: -0.01    # ... sans perdre plus de 0.01 de recall
+  require_human_approval: true  # un humain valide : make promote APPROVER="Prénom Nom"

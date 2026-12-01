@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-11-30T22:03:48+00:00",
+  "model_name": "credit-default",
+  "alias": "champion",
+  "version": "2",
+  "candidate": "B",
+  "training_run_id": "8ec1a867dc1043c7bd8fb96083e27401",
+  "data_sha256": "52f615df72f2fae3ebc40c83a69e74467b543892d083f2290623bb98a077472d",
+  "model_sha256": "57c5240553c57c3a7403df646dc1b1bbe8efb3047ccb3b062182b71f1008a1ab",
+  "quality_gate": "ACCEPT",
+  "decision_threshold": "0.18",
+  "training_git_commit": "7fbd7f057455eb528b61c82594ab2299c9271c45",
+  "release_git_commit": "d5707c2666fa311d7dfdbc123c96ead4ddf96786",
+  "policy_sha256": "f7869d16fdcf6e2900dad25ec38bedc808201b123d16d0a917adccdb832497cc",
+  "previous_version": "1",
+  "serving_bundle": null,
+  "docker_image": null
+}
