@@ -1,0 +1,78 @@
+{
+  "timestamp": "2026-12-02T20:44:02.412+00:00",
+  "scenario": "degraded",
+  "window": {
+    "start": "2026-12-02T20:43:35.945+00:00",
+    "end": "2026-12-02T20:43:51.226+00:00"
+  },
+  "owner": "Akram AL OUMAMI",
+  "review_frequency": "hebdomadaire",
+  "status": "ALERT",
+  "metrics": {
+    "requests": 500,
+    "batch_size": 500,
+    "latency_p50_ms": 31.86,
+    "latency_p95_ms": 47.21,
+    "latency_p99_ms": 61.53,
+    "rate_5xx": 0.0,
+    "availability": 1.0,
+    "invalid_input_rate": 0.232,
+    "predictions": 384,
+    "positive_rate": 0.5208,
+    "mean_probability": 0.2826,
+    "reference_positive_rate": 0.38,
+    "positive_rate_shift": 0.1408
+  },
+  "checks": [
+    {
+      "metric": "p95_latency_ms",
+      "value": 47.21,
+      "limit": 200,
+      "rule": "<=",
+      "status": "OK",
+      "decision": null
+    },
+    {
+      "metric": "rate_5xx",
+      "value": 0.0,
+      "limit": 0.01,
+      "rule": "<=",
+      "status": "OK",
+      "decision": null
+    },
+    {
+      "metric": "availability",
+      "value": 1.0,
+      "limit": 0.99,
+      "rule": ">=",
+      "status": "OK",
+      "decision": null
+    },
+    {
+      "metric": "invalid_input_rate",
+      "value": 0.232,
+      "limit": 0.05,
+      "rule": "<=",
+      "status": "ALERT",
+      "decision": "Contacter le producteur des données : le contrat d'entrée n'est pas respecté."
+    },
+    {
+      "metric": "positive_rate_shift",
+      "value": 0.1408,
+      "limit": 0.1,
+      "rule": "<=",
+      "status": "ALERT",
+      "decision": "Lancer l'analyse de dérive (make monitor) avant toute décision sur le modèle."
+    }
+  ],
+  "decisions": [
+    {
+      "metric": "invalid_input_rate",
+      "action": "Contacter le producteur des données : le contrat d'entrée n'est pas respecté."
+    },
+    {
+      "metric": "positive_rate_shift",
+      "action": "Lancer l'analyse de dérive (make monitor) avant toute décision sur le modèle."
+    }
+  ]
+}

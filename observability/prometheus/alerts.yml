@@ -1,0 +1,53 @@
+# Généré par scripts/gen_observability.py depuis configs/monitoring.yaml : ne pas éditer.
+groups:
+- name: credit-default-slo
+  interval: 5s
+  rules:
+  - alert: ApiDown
+    expr: up{job="credit-api"} == 0
+    for: 30s
+    labels:
+      severity: critical
+    annotations:
+      summary: L'API ne répond plus à Prometheus
+      decision: Enquêter sur l'indisponibilité ; rollback si elle suit une release.
+  - alert: ModelNotLoaded
+    expr: model_loaded == 0
+    for: 30s
+    labels:
+      severity: critical
+    annotations:
+      summary: Aucun modèle chargé (/health répond 503)
+      decision: Enquêter sur les erreurs serveur ; rollback si elles suivent une release.
+  - alert: PredictLatencyP95High
+    expr: histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{path=~"(/v1)?/predict"}[1m]))) > 0.2
+    for: 30s
+    labels:
+      severity: warning
+    annotations:
+      summary: Latence p95 au-dessus de 200 ms
+      decision: Optimiser le service ou ajouter des ressources ; vérifier la charge.
+  - alert: Error5xxRateHigh
+    expr: sum(rate(http_requests_total{path=~"(/v1)?/predict",status=~"5.."}[1m])) / sum(rate(http_requests_total{path=~"(/v1)?/predict"}[1m])) > 0.01
+    for: 30s
+    labels:
+      severity: critical
+    annotations:
+      summary: Plus de 1% d'erreurs 5xx
+      decision: Enquêter sur les erreurs serveur ; rollback si elles suivent une release.
+  - alert: InvalidInputRateHigh
+    expr: sum(rate(http_requests_total{path=~"(/v1)?/predict",status="422"}[1m])) / sum(rate(http_requests_total{path=~"(/v1)?/predict"}[1m])) > 0.05
+    for: 30s
+    labels:
+      severity: warning
+    annotations:
+      summary: Plus de 5% d'entrées refusées (422)
+      decision: 'Contacter le producteur des données : le contrat d''entrée n''est pas respecté.'
+  - alert: PositiveRateShift
+    expr: abs(sum(rate(predictions_total{prediction="1"}[1m])) / sum(rate(predictions_total[1m])) - 0.38) > 0.1
+    for: 30s
+    labels:
+      severity: warning
+    annotations:
+      summary: Taux de défauts prédits à plus de 10% de la référence (38.0% sur le test)
+      decision: Lancer l'analyse de dérive (make monitor) avant toute décision sur le modèle.

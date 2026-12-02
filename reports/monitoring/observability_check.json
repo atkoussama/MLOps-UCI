@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-12-02T23:00:53.623+00:00",
+  "status": "OK",
+  "checks": [
+    {
+      "check": "prometheus_pret",
+      "passed": true,
+      "detail": "Prometheus prêt"
+    },
+    {
+      "check": "cible_api_up",
+      "passed": true,
+      "detail": "cible credit-api : up"
+    },
+    {
+      "check": "modele_charge",
+      "passed": true,
+      "detail": "model_loaded = 1"
+    },
+    {
+      "check": "regles_alerte",
+      "passed": true,
+      "detail": "6 règles chargées"
+    },
+    {
+      "check": "grafana_pret",
+      "passed": true,
+      "detail": "Grafana : base ok"
+    },
+    {
+      "check": "dashboard_provisionne",
+      "passed": true,
+      "detail": "tableaux de bord trouvés : ['credit-default']"
+    }
+  ]
+}

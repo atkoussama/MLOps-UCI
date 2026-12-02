@@ -132,3 +132,16 @@ URL ?= http://127.0.0.1:8000
 
 verify-release:
 	uv run --locked python -m credit_risk_ml.registry.verify --url $(URL)
+
+SIM_N ?= 500
+
+simulate-stable:
+	uv run --locked python -m scripts.simulate_traffic --scenario stable --url $(URL) --n $(SIM_N)
+
+simulate-degraded:
+	uv run --locked python -m scripts.simulate_traffic --scenario degraded --url $(URL) --n $(SIM_N)
+
+operational-metrics:
+	uv run --locked python -m credit_risk_ml.monitoring.operational --scenario $(SCENARIO)
+
+-include observability/observability.mk
