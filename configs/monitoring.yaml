@@ -1,0 +1,27 @@
+# Supervision (partie P2.2). Seuils d'alerte et décisions associées : rien n'est codé en dur.
+owner: Akram AL OUMAMI          # responsable des alertes
+review_frequency: hebdomadaire  # revue du tableau de bord et des rapports
+
+journals:
+  dir: reports/monitoring
+  predictions: predictions.jsonl
+  http_events: http_events.jsonl
+  runs: runs.jsonl
+
+service:
+  predict_paths: ["/predict", "/v1/predict"]
+  slo:                          # objectifs de niveau de service
+    p95_latency_ms: 200         # 95 % des prédictions en moins de 200 ms
+    max_rate_5xx: 0.01          # au plus 1 % d'erreurs serveur
+    min_availability: 0.99      # disponibilité = 1 - taux de 5xx
+    max_invalid_input_rate: 0.05  # au plus 5 % d'entrées refusées (422)
+
+model_output:
+  max_positive_rate_shift: 0.10  # écart toléré entre le taux de défauts prédits et celui du test
+
+decisions:                      # action recommandée quand l'alerte est levée
+  p95_latency_ms: "Optimiser le service ou ajouter des ressources ; vérifier la charge."
+  rate_5xx: "Enquêter sur les erreurs serveur ; rollback si elles suivent une release."
+  availability: "Enquêter sur l'indisponibilité ; rollback si elle suit une release."
+  invalid_input_rate: "Contacter le producteur des données : le contrat d'entrée n'est pas respecté."
+  positive_rate_shift: "Lancer l'analyse de dérive (make monitor) avant toute décision sur le modèle."

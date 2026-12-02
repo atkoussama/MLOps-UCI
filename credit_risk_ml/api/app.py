@@ -28,6 +28,7 @@ from credit_risk_ml.api.schemas import (
     ModelInfo,
     Prediction,
 )
+from credit_risk_ml.monitoring import journal
 from credit_risk_ml.registry.common import ALIAS, MODEL_NAME
 
 logger = logging.getLogger("credit_risk_ml.api")
@@ -35,7 +36,8 @@ REQUEST_ID = re.compile(r"^[A-Za-z0-9._-]{1,64}$")
 
 
 def log_prediction(request_id: str, features: dict, result: Prediction) -> None:
-    """Point d'extension pour le journal des prédictions (partie "exploiter")."""
+    """Journal des prédictions (JSON Lines) : voir credit_risk_ml.monitoring.journal."""
+    journal.log_prediction(request_id, features, result)
 
 
 def error(status: int, code: str, message: str, details: list | None = None) -> JSONResponse:
@@ -83,7 +85,9 @@ def create_app(loader=load_model) -> FastAPI:
             response = error(500, "internal_error", "Erreur interne")
         route = request.scope.get("route")
         path = getattr(route, "path", "unmatched")
-        latency.labels(path).observe(time.perf_counter() - start)
+        elapsed = time.perf_counter() - start
+        latency.labels(path).observe(elapsed)
+        journal.log_http_event(request_id, request.method, path, response.status_code, elapsed * 1000)
         requests_total.labels(request.method, path, str(response.status_code)).inc()
         response.headers["X-Request-ID"] = request_id
         return response

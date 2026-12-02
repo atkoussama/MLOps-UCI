@@ -1,0 +1,2 @@
+{"scenario":"stable","source":"data/production/week_1.csv","sent":500,"invalid_rate_target":0.0,"started_at":"2026-12-02T20:43:09.051+00:00","ended_at":"2026-12-02T20:43:30.038+00:00","status_counts":{"200":500}}
+{"scenario":"degraded","source":"data/production/week_2.csv","sent":500,"invalid_rate_target":0.2,"started_at":"2026-12-02T20:43:35.945+00:00","ended_at":"2026-12-02T20:43:51.226+00:00","status_counts":{"200":384,"422":116}}

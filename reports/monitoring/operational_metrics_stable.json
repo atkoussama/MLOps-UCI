@@ -1,0 +1,69 @@
+{
+  "timestamp": "2026-12-02T20:43:56.388+00:00",
+  "scenario": "stable",
+  "window": {
+    "start": "2026-12-02T20:43:09.051+00:00",
+    "end": "2026-12-02T20:43:30.038+00:00"
+  },
+  "owner": "Akram AL OUMAMI",
+  "review_frequency": "hebdomadaire",
+  "status": "OK",
+  "metrics": {
+    "requests": 500,
+    "batch_size": 500,
+    "latency_p50_ms": 34.72,
+    "latency_p95_ms": 66.43,
+    "latency_p99_ms": 91.0,
+    "rate_5xx": 0.0,
+    "availability": 1.0,
+    "invalid_input_rate": 0.0,
+    "predictions": 500,
+    "positive_rate": 0.358,
+    "mean_probability": 0.2109,
+    "reference_positive_rate": 0.38,
+    "positive_rate_shift": 0.022
+  },
+  "checks": [
+    {
+      "metric": "p95_latency_ms",
+      "value": 66.43,
+      "limit": 200,
+      "rule": "<=",
+      "status": "OK",
+      "decision": null
+    },
+    {
+      "metric": "rate_5xx",
+      "value": 0.0,
+      "limit": 0.01,
+      "rule": "<=",
+      "status": "OK",
+      "decision": null
+    },
+    {
+      "metric": "availability",
+      "value": 1.0,
+      "limit": 0.99,
+      "rule": ">=",
+      "status": "OK",
+      "decision": null
+    },
+    {
+      "metric": "invalid_input_rate",
+      "value": 0.0,
+      "limit": 0.05,
+      "rule": "<=",
+      "status": "OK",
+      "decision": null
+    },
+    {
+      "metric": "positive_rate_shift",
+      "value": 0.022,
+      "limit": 0.1,
+      "rule": "<=",
+      "status": "OK",
+      "decision": null
+    }
+  ],
+  "decisions": []
+}
