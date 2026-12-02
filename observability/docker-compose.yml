@@ -1,0 +1,39 @@
+# Stack d'observabilité, SÉPARÉE de l'application métier :
+#   - l'image de l'API (credit-default-api:local) ne contient ni Prometheus ni Grafana ;
+#   - ici, trois conteneurs indépendants sur un réseau privé ; seuls 127.0.0.1 est exposé.
+# Lancer : make observability-up (crée observability/.env avec un mot de passe Grafana aléatoire).
+name: credit-observability
+
+services:
+  api:
+    image: credit-default-api:local          # construit par : make bundle && make docker-build
+    environment:
+      MONITORING_DIR: /tmp/monitoring        # dossier toujours inscriptible pour l'utilisateur non-root
+    ports:
+      - "127.0.0.1:8001:8000"                # 8001 : évite le conflit avec make serve (8000)
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+    ports:
+      - "127.0.0.1:9090:9090"
+    depends_on:
+      - api
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?définir GRAFANA_ADMIN_PASSWORD dans observability/.env}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - prometheus
