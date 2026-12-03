@@ -1,0 +1,49 @@
+{
+  "timestamp": "2026-12-03T09:32:56.802+00:00",
+  "status": "REQUESTED",
+  "requested_by": "Akram AL OUMAMI",
+  "reason": "Dérive ALERT sur LIMIT_BAL, PAY_0 et performance DEGRADED (règles violées : min_precision, max_cost_increase_vs_test). La version précédente ne fait pas mieux sur ce lot, donc pas de rollback.",
+  "champion": {
+    "version": "2",
+    "candidate": "B"
+  },
+  "trigger": {
+    "drift": "ALERT",
+    "drifted_features": [
+      "LIMIT_BAL",
+      "PAY_0"
+    ],
+    "performance_violated_rules": [
+      "min_precision",
+      "max_cost_increase_vs_test"
+    ]
+  },
+  "data_to_use": {
+    "base": "data/raw/credit.csv (24 000 clients, jeu de test d'origine inchangé)",
+    "feedback": "data/feedback/labels_week_2.csv : moitié des lignes pour entraîner",
+    "holdout": "l'autre moitié, jamais vue à l'entraînement, pour mesurer l'amélioration",
+    "split": {
+      "train_share": 0.5,
+      "seed": 42
+    }
+  },
+  "constraints": [
+    "SEX et MARRIAGE restent exclus (décision D2)",
+    "le seuil est choisi sur la validation, jamais sur le test (D5)"
+  ],
+  "gate": "configs/quality_gate.yaml : décision ACCEPT obligatoire sur le jeu de test d'origine",
+  "success_criteria": {
+    "gate": "ACCEPT",
+    "holdout_cost_gain": 0.02
+  },
+  "next_steps": [
+    "make feedback-split",
+    "make retrain",
+    "make register CANDIDATE=D ALIAS=challenger",
+    "make select",
+    "make promote APPROVER=...",
+    "make bundle && make docker-build",
+    "make verify-release"
+  ],
+  "responsible": "Akram AL OUMAMI"
+}

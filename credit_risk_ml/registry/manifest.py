@@ -56,15 +56,16 @@ def build_manifest(client, policy: dict) -> dict:
         "release_git_commit": git_head(),
         "policy_sha256": sha256_file(POLICY),
         "previous_version": None,
+        "previous_candidate": None,
         "serving_bundle": None,
         "docker_image": image_info(),  # None tant que make docker-build n'a pas été lancé
     }
     from mlflow.exceptions import MlflowException
 
     with contextlib.suppress(MlflowException):  # pas d'alias previous avant la 1re promotion
-        manifest["previous_version"] = str(
-            client.get_model_version_by_alias(MODEL_NAME, aliases["previous"]).version
-        )
+        previous = client.get_model_version_by_alias(MODEL_NAME, aliases["previous"])
+        manifest["previous_version"] = str(previous.version)
+        manifest["previous_candidate"] = previous.tags.get("candidate")
     if BUNDLE.exists():
         bundle = json.loads(BUNDLE.read_text(encoding="utf-8"))
         manifest["serving_bundle"] = {

@@ -57,3 +57,46 @@ drift:
     NO_DRIFT: "Aucune action : poursuivre la surveillance hebdomadaire."
     WATCH: "Une seule variable dérive : surveiller et revoir à la prochaine revue, sans alerte."
     ALERT: "Plusieurs variables dérivent : attendre les labels, mesurer la performance, puis décider (action.json)."
+
+# --- Performance différée (P2.4) : mesurée quand les labels arrivent ---
+performance:
+  max_cost_increase_vs_test: 0.10        # coût par client > 110 % du coût mesuré sur le test = dégradation
+  rules_from: configs/quality_gate.yaml  # mêmes seuils que le quality gate : recall, précision, F1, coût
+  simulated_dates: true                  # les dates ci-dessous sont celles du scénario, pas de vraies dates
+  batches:
+    week_1:                              # contrôle négatif : labels reconstitués depuis le pool réservé
+      features: data/production/week_1.csv
+      labels: data/production/pool.csv
+      scored_on: "2026-12-01"
+    week_2:                              # incident : labels différés fournis séparément
+      features: data/production/week_2.csv
+      labels: data/feedback/labels_week_2.csv
+      scored_on: "2026-12-08"
+  label_column: default_next_month
+
+# --- Décision opérationnelle (P2.4) : la première règle vraie l'emporte ---
+action:
+  batch: week_2
+  reevaluation_days: 7
+  rules:
+    - {when: {drift: [ALERT], labels: false}, action: COLLECT_LABELS}
+    - {when: {drift: [ALERT], performance: DEGRADED, previous_better: true}, action: ROLLBACK}
+    - {when: {drift: [ALERT], performance: DEGRADED}, action: RETRAIN}
+    - {when: {drift: [ALERT], performance: STABLE}, action: INVESTIGATE}
+    - {when: {drift: [WATCH], performance: DEGRADED}, action: INVESTIGATE}
+    - {when: {drift: [NO_DRIFT], performance: DEGRADED}, action: INVESTIGATE}
+    - {when: {drift: [NO_DRIFT, WATCH], performance: STABLE}, action: NO_ACTION}
+  default: INVESTIGATE
+  descriptions:
+    NO_ACTION: "Aucune action : le champion reste en place."
+    COLLECT_LABELS: "Attendre ou collecter les labels du lot avant de décider."
+    INVESTIGATE: "Enquêter sur la cause (données amont, population, environnement) ; le champion reste en place."
+    RETRAIN: "Ré-entraîner avec les labels du lot, repasser le quality gate, puis décider via la politique de promotion."
+    ROLLBACK: "Revenir à la version précédente, qui performe mieux sur ce lot (make rollback)."
+
+# --- Ré-entraînement (P2.4) ---
+retraining:
+  feedback_split: {train_share: 0.5, seed: 42}   # moitié des lignes étiquetées entraîne, moitié sert de contrôle
+  success_criteria:
+    gate: ACCEPT                                 # le quality gate (jeu de test d'origine) doit accepter
+    holdout_cost_gain: 0.02                      # gain de coût par client sur le contrôle de la semaine 2

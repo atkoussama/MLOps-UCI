@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-02T21:25:44+00:00",
+  "timestamp": "2026-12-03T09:29:52+00:00",
   "model_name": "credit-default",
   "alias": "champion",
   "version": "2",
@@ -10,13 +10,17 @@
   "quality_gate": "ACCEPT",
   "decision_threshold": "0.18",
   "training_git_commit": "7fbd7f057455eb528b61c82594ab2299c9271c45",
-  "release_git_commit": "00b3129065212cfe236780857d5a1b556208f425",
+  "release_git_commit": "5191f0c53edba71881c71c6f62a4f76b1e263b6e",
   "policy_sha256": "f7869d16fdcf6e2900dad25ec38bedc808201b123d16d0a917adccdb832497cc",
   "previous_version": "1",
+  "previous_candidate": "A",
   "serving_bundle": {
     "version": "2",
     "file_sha256": "146e371dc1ce71d03bc60d643772b1e2f2b3a4bebce5f867e680a07f73a474c7",
     "matches_champion": true
   },
-  "docker_image": null
+  "docker_image": {
+    "tag": "credit-default-api:local",
+    "id": "sha256:43c94eb3cffeaef1344791bb7c00f9b6d70f4428b9af31c7ee861d83a7d0a2f9"
+  }
 }

@@ -148,3 +148,9 @@ operational-metrics:
 
 monitor:
 	uv run --locked python -m credit_risk_ml.monitoring.drift
+
+performance-week2:
+	uv run --locked python -m credit_risk_ml.monitoring.performance
+
+action:
+	uv run --locked python -m credit_risk_ml.monitoring.action
