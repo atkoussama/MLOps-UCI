@@ -1,0 +1,98 @@
+{
+  "timestamp": "2026-12-03T09:30:17.755+00:00",
+  "batch": "week_2",
+  "role": "incident",
+  "scored_on": "2026-12-08",
+  "labels_available_on": "2026-12-15",
+  "label_delay_days": 7,
+  "simulated_dates": true,
+  "labels_source": "data/feedback/labels_week_2.csv",
+  "labels_sha256": "7246b53a4a57b0fc41a10e1d2b634f486ab15fd32d6df7ce58de0ec4048dfde7",
+  "model_version": "2",
+  "drift_status_before_labels": "ALERT",
+  "drift_report_sha256": "2df17a3ace5b4197a0478909ec20b7e0a70af88f90026a101a8e610e50a68e0a",
+  "git_commit": "5191f0c53edba71881c71c6f62a4f76b1e263b6e",
+  "drift_report_committed_unchanged": true,
+  "rows": 3000,
+  "positive_rate_actual": 0.221,
+  "champion": {
+    "candidate": "B",
+    "threshold": 0.18,
+    "metrics": {
+      "threshold": 0.18,
+      "accuracy": 0.5867,
+      "precision": 0.3175,
+      "recall": 0.7572,
+      "f1": 0.4474,
+      "tn": 1258,
+      "fp": 1079,
+      "fn": 161,
+      "tp": 502,
+      "cost_per_client": 0.628,
+      "predicted_positive_rate": 0.527
+    },
+    "test_reference": {
+      "recall": 0.6968,
+      "precision": 0.4057,
+      "f1": 0.5128,
+      "cost_per_client": 0.5613
+    }
+  },
+  "assessment": {
+    "status": "DEGRADED",
+    "violated_rules": [
+      "min_precision",
+      "max_cost_increase_vs_test"
+    ],
+    "checks": [
+      {
+        "rule": "min_recall",
+        "limit": 0.6,
+        "value": 0.7572,
+        "passed": true
+      },
+      {
+        "rule": "min_precision",
+        "limit": 0.33,
+        "value": 0.3175,
+        "passed": false
+      },
+      {
+        "rule": "min_f1",
+        "limit": 0.44,
+        "value": 0.4474,
+        "passed": true
+      },
+      {
+        "rule": "max_cost_per_client",
+        "limit": 0.68,
+        "value": 0.628,
+        "passed": true
+      },
+      {
+        "rule": "max_cost_increase_vs_test",
+        "limit": 0.1,
+        "value": 0.1189,
+        "passed": false
+      }
+    ],
+    "cost_increase_vs_test": 0.1189
+  },
+  "previous": {
+    "candidate": "A",
+    "metrics": {
+      "threshold": 0.22,
+      "accuracy": 0.5003,
+      "precision": 0.2713,
+      "recall": 0.7481,
+      "f1": 0.3982,
+      "tn": 1005,
+      "fp": 1332,
+      "fn": 167,
+      "tp": 496,
+      "cost_per_client": 0.7223,
+      "predicted_positive_rate": 0.6093
+    },
+    "better_than_champion": false
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "timestamp": "2026-12-03T09:32:56.800+00:00",
+  "batch": "week_2",
+  "action": "RETRAIN",
+  "description": "Ré-entraîner avec les labels du lot, repasser le quality gate, puis décider via la politique de promotion.",
+  "owner": "Akram AL OUMAMI",
+  "signal_observed": {
+    "drift_status": "ALERT",
+    "drifted_features": [
+      "LIMIT_BAL",
+      "PAY_0"
+    ],
+    "performance_status": "DEGRADED",
+    "violated_rules": [
+      "min_precision",
+      "max_cost_increase_vs_test"
+    ]
+  },
+  "evidence_available": [
+    "Dérive ALERT sur 2/21 variables : LIMIT_BAL, PAY_0",
+    "Contrôle négatif week_1 : NO_DRIFT",
+    "Performance week_2 : recall 0.757 (test 0.697), précision 0.318 (test 0.406), coût par client 0.628 (test 0.561, +11.9%)",
+    "Le modèle prédit 52.7% de défauts (réalité : 22.1%)",
+    "Version précédente (A) : coût 0.722 sur ce lot, meilleure que le champion : False"
+  ],
+  "evidence_missing": [
+    "Cause de la dérive non établie (changement de population, de produit ou d'environnement économique)",
+    "Un seul lot étiqueté : pas de tendance sur plusieurs semaines",
+    "Aucun intervalle de confiance sur l'écart de performance (3 000 lignes par lot)",
+    "Labels du contrôle négatif reconstitués depuis le pool réservé, non fournis par l'amont"
+  ],
+  "justification": "Dérive ALERT sur LIMIT_BAL, PAY_0 et performance DEGRADED (règles violées : min_precision, max_cost_increase_vs_test). La version précédente ne fait pas mieux sur ce lot, donc pas de rollback.",
+  "decision_path": [
+    {
+      "rule": 1,
+      "when": {
+        "drift": [
+          "ALERT"
+        ],
+        "labels": false
+      },
+      "action": "COLLECT_LABELS",
+      "matched": false
+    },
+    {
+      "rule": 2,
+      "when": {
+        "drift": [
+          "ALERT"
+        ],
+        "performance": "DEGRADED",
+        "previous_better": true
+      },
+      "action": "ROLLBACK",
+      "matched": false
+    },
+    {
+      "rule": 3,
+      "when": {
+        "drift": [
+          "ALERT"
+        ],
+        "performance": "DEGRADED"
+      },
+      "action": "RETRAIN",
+      "matched": true
+    },
+    {
+      "rule": 4,
+      "when": {
+        "drift": [
+          "ALERT"
+        ],
+        "performance": "STABLE"
+      },
+      "action": "INVESTIGATE",
+      "matched": false
+    },
+    {
+      "rule": 5,
+      "when": {
+        "drift": [
+          "WATCH"
+        ],
+        "performance": "DEGRADED"
+      },
+      "action": "INVESTIGATE",
+      "matched": false
+    },
+    {
+      "rule": 6,
+      "when": {
+        "drift": [
+          "NO_DRIFT"
+        ],
+        "performance": "DEGRADED"
+      },
+      "action": "INVESTIGATE",
+      "matched": false
+    },
+    {
+      "rule": 7,
+      "when": {
+        "drift": [
+          "NO_DRIFT",
+          "WATCH"
+        ],
+        "performance": "STABLE"
+      },
+      "action": "NO_ACTION",
+      "matched": false
+    }
+  ],
+  "reevaluate_when": "Au prochain lot étiqueté après l'action, ou au plus tard le 2026-12-22 (dates simulées)",
+  "simulated_dates": true,
+  "champion": {
+    "version": "2",
+    "candidate": "B"
+  },
+  "sources": {
+    "drift_report_sha256": "2df17a3ace5b4197a0478909ec20b7e0a70af88f90026a101a8e610e50a68e0a",
+    "performance_sha256": "11b062e0cf28ad6720b9272212d36b45bf6d802d96104e7b121d0b6abcce85c5",
+    "release_manifest_sha256": "f70fda6c35dfd922a0b1f132a97f79bbdaf02062eff61f0c910032dd921d6363"
+  }
+}
