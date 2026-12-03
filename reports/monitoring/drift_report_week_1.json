@@ -1,0 +1,270 @@
+{
+  "timestamp": "2026-12-03T09:05:02.447+00:00",
+  "batch": "week_1",
+  "source": "data/production/week_1.csv",
+  "batch_rows": 3000,
+  "owner": "Akram AL OUMAMI",
+  "review_frequency": "hebdomadaire",
+  "config_sha256": "6be23c51c947eee993c1fa5a46925967e6dcc275ddd37a0e53e71c4bf7a7d390",
+  "reference": {
+    "path": "data/raw/credit.csv",
+    "rows": 24000,
+    "sha256": "52f615df72f2fae3ebc40c83a69e74467b543892d083f2290623bb98a077472d"
+  },
+  "features": [
+    {
+      "feature": "LIMIT_BAL",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.0022,
+      "threshold": 0.2,
+      "drifted": false,
+      "ks_statistic": 0.0118,
+      "reference_mean": 167364.667,
+      "batch_mean": 165980.0
+    },
+    {
+      "feature": "AGE",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.0053,
+      "threshold": 0.2,
+      "drifted": false,
+      "ks_statistic": 0.0279,
+      "reference_mean": 35.433,
+      "batch_mean": 35.754
+    },
+    {
+      "feature": "PAY_0",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.0034,
+      "threshold": 0.2,
+      "drifted": false,
+      "ks_statistic": 0.0122,
+      "reference_mean": -0.014,
+      "batch_mean": -0.025
+    },
+    {
+      "feature": "PAY_2",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.0025,
+      "threshold": 0.2,
+      "drifted": false,
+      "ks_statistic": 0.0145,
+      "reference_mean": -0.134,
+      "batch_mean": -0.115
+    },
+    {
+      "feature": "PAY_3",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.0025,
+      "threshold": 0.2,
+      "drifted": false,
+      "ks_statistic": 0.0099,
+      "reference_mean": -0.167,
+      "batch_mean": -0.138
+    },
+    {
+      "feature": "PAY_4",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.0028,
+      "threshold": 0.2,
+      "drifted": false,
+      "ks_statistic": 0.0093,
+      "reference_mean": -0.221,
+      "batch_mean": -0.189
+    },
+    {
+      "feature": "PAY_5",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.0032,
+      "threshold": 0.2,
+      "drifted": false,
+      "ks_statistic": 0.0165,
+      "reference_mean": -0.27,
+      "batch_mean": -0.221
+    },
+    {
+      "feature": "PAY_6",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.0058,
+      "threshold": 0.2,
+      "drifted": false,
+      "ks_statistic": 0.0176,
+      "reference_mean": -0.293,
+      "batch_mean": -0.26
+    },
+    {
+      "feature": "BILL_AMT1",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.0042,
+      "threshold": 0.2,
+      "drifted": false,
+      "ks_statistic": 0.02,
+      "reference_mean": 51100.502,
+      "batch_mean": 53837.021
+    },
+    {
+      "feature": "BILL_AMT2",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.0039,
+      "threshold": 0.2,
+      "drifted": false,
+      "ks_statistic": 0.0208,
+      "reference_mean": 49012.268,
+      "batch_mean": 52102.35
+    },
+    {
+      "feature": "BILL_AMT3",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.0048,
+      "threshold": 0.2,
+      "drifted": false,
+      "ks_statistic": 0.0202,
+      "reference_mean": 46861.88,
+      "batch_mean": 49769.376
+    },
+    {
+      "feature": "BILL_AMT4",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.0045,
+      "threshold": 0.2,
+      "drifted": false,
+      "ks_statistic": 0.0239,
+      "reference_mean": 43156.661,
+      "batch_mean": 45810.843
+    },
+    {
+      "feature": "BILL_AMT5",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.0037,
+      "threshold": 0.2,
+      "drifted": false,
+      "ks_statistic": 0.0252,
+      "reference_mean": 40164.413,
+      "batch_mean": 42849.899
+    },
+    {
+      "feature": "BILL_AMT6",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.0051,
+      "threshold": 0.2,
+      "drifted": false,
+      "ks_statistic": 0.0307,
+      "reference_mean": 38675.98,
+      "batch_mean": 41502.236
+    },
+    {
+      "feature": "PAY_AMT1",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.0021,
+      "threshold": 0.2,
+      "drifted": false,
+      "ks_statistic": 0.0192,
+      "reference_mean": 5623.556,
+      "batch_mean": 5930.154
+    },
+    {
+      "feature": "PAY_AMT2",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.001,
+      "threshold": 0.2,
+      "drifted": false,
+      "ks_statistic": 0.0142,
+      "reference_mean": 5879.975,
+      "batch_mean": 5802.65
+    },
+    {
+      "feature": "PAY_AMT3",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.003,
+      "threshold": 0.2,
+      "drifted": false,
+      "ks_statistic": 0.024,
+      "reference_mean": 5215.778,
+      "batch_mean": 5501.314
+    },
+    {
+      "feature": "PAY_AMT4",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.002,
+      "threshold": 0.2,
+      "drifted": false,
+      "ks_statistic": 0.0142,
+      "reference_mean": 4790.332,
+      "batch_mean": 5182.306
+    },
+    {
+      "feature": "PAY_AMT5",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.0017,
+      "threshold": 0.2,
+      "drifted": false,
+      "ks_statistic": 0.0184,
+      "reference_mean": 4769.942,
+      "batch_mean": 4925.376
+    },
+    {
+      "feature": "PAY_AMT6",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.0035,
+      "threshold": 0.2,
+      "drifted": false,
+      "ks_statistic": 0.0223,
+      "reference_mean": 5229.905,
+      "batch_mean": 5274.184
+    },
+    {
+      "feature": "EDUCATION",
+      "type": "categorical",
+      "measure": "frequency_gap",
+      "value": 0.0136,
+      "threshold": 0.05,
+      "drifted": false
+    }
+  ],
+  "summary": {
+    "status": "NO_DRIFT",
+    "tested": 21,
+    "drifted_count": 0,
+    "drifted_features": [],
+    "groups": {
+      "historique_de_paiement": {
+        "size": 6,
+        "drifted": []
+      },
+      "montants_factures": {
+        "size": 6,
+        "drifted": []
+      },
+      "montants_payes": {
+        "size": 6,
+        "drifted": []
+      },
+      "profil_client": {
+        "size": 3,
+        "drifted": []
+      }
+    },
+    "rule": "ALERT si au moins 2 variables dérivent ; une seule : WATCH",
+    "decision": "Aucune action : poursuivre la surveillance hebdomadaire."
+  }
+}

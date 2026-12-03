@@ -1,0 +1,285 @@
+{
+  "timestamp": "2026-12-03T09:05:02.819+00:00",
+  "owner": "Akram AL OUMAMI",
+  "review_frequency": "hebdomadaire",
+  "config_sha256": "6be23c51c947eee993c1fa5a46925967e6dcc275ddd37a0e53e71c4bf7a7d390",
+  "reference": {
+    "path": "data/raw/credit.csv",
+    "rows": 24000,
+    "sha256": "52f615df72f2fae3ebc40c83a69e74467b543892d083f2290623bb98a077472d"
+  },
+  "negative_control": {
+    "batch": "week_1",
+    "status": "NO_DRIFT",
+    "tested": 21,
+    "drifted_count": 0,
+    "drifted_features": [],
+    "groups": {
+      "historique_de_paiement": {
+        "size": 6,
+        "drifted": []
+      },
+      "montants_factures": {
+        "size": 6,
+        "drifted": []
+      },
+      "montants_payes": {
+        "size": 6,
+        "drifted": []
+      },
+      "profil_client": {
+        "size": 3,
+        "drifted": []
+      }
+    },
+    "rule": "ALERT si au moins 2 variables dérivent ; une seule : WATCH",
+    "decision": "Aucune action : poursuivre la surveillance hebdomadaire."
+  },
+  "incident": {
+    "batch": "week_2",
+    "status": "ALERT",
+    "tested": 21,
+    "drifted_count": 2,
+    "drifted_features": [
+      "LIMIT_BAL",
+      "PAY_0"
+    ],
+    "groups": {
+      "historique_de_paiement": {
+        "size": 6,
+        "drifted": [
+          "PAY_0"
+        ]
+      },
+      "montants_factures": {
+        "size": 6,
+        "drifted": []
+      },
+      "montants_payes": {
+        "size": 6,
+        "drifted": []
+      },
+      "profil_client": {
+        "size": 3,
+        "drifted": [
+          "LIMIT_BAL"
+        ]
+      }
+    },
+    "rule": "ALERT si au moins 2 variables dérivent ; une seule : WATCH",
+    "decision": "Plusieurs variables dérivent : attendre les labels, mesurer la performance, puis décider (action.json)."
+  },
+  "comparison": [
+    {
+      "feature": "LIMIT_BAL",
+      "type": "numeric",
+      "measure": "psi",
+      "threshold": 0.2,
+      "week_1": 0.0022,
+      "week_2": 0.5134,
+      "week_1_drifted": false,
+      "week_2_drifted": true
+    },
+    {
+      "feature": "AGE",
+      "type": "numeric",
+      "measure": "psi",
+      "threshold": 0.2,
+      "week_1": 0.0053,
+      "week_2": 0.0046,
+      "week_1_drifted": false,
+      "week_2_drifted": false
+    },
+    {
+      "feature": "PAY_0",
+      "type": "numeric",
+      "measure": "psi",
+      "threshold": 0.2,
+      "week_1": 0.0034,
+      "week_2": 0.5222,
+      "week_1_drifted": false,
+      "week_2_drifted": true
+    },
+    {
+      "feature": "PAY_2",
+      "type": "numeric",
+      "measure": "psi",
+      "threshold": 0.2,
+      "week_1": 0.0025,
+      "week_2": 0.0048,
+      "week_1_drifted": false,
+      "week_2_drifted": false
+    },
+    {
+      "feature": "PAY_3",
+      "type": "numeric",
+      "measure": "psi",
+      "threshold": 0.2,
+      "week_1": 0.0025,
+      "week_2": 0.0025,
+      "week_1_drifted": false,
+      "week_2_drifted": false
+    },
+    {
+      "feature": "PAY_4",
+      "type": "numeric",
+      "measure": "psi",
+      "threshold": 0.2,
+      "week_1": 0.0028,
+      "week_2": 0.0031,
+      "week_1_drifted": false,
+      "week_2_drifted": false
+    },
+    {
+      "feature": "PAY_5",
+      "type": "numeric",
+      "measure": "psi",
+      "threshold": 0.2,
+      "week_1": 0.0032,
+      "week_2": 0.0028,
+      "week_1_drifted": false,
+      "week_2_drifted": false
+    },
+    {
+      "feature": "PAY_6",
+      "type": "numeric",
+      "measure": "psi",
+      "threshold": 0.2,
+      "week_1": 0.0058,
+      "week_2": 0.0032,
+      "week_1_drifted": false,
+      "week_2_drifted": false
+    },
+    {
+      "feature": "BILL_AMT1",
+      "type": "numeric",
+      "measure": "psi",
+      "threshold": 0.2,
+      "week_1": 0.0042,
+      "week_2": 0.0036,
+      "week_1_drifted": false,
+      "week_2_drifted": false
+    },
+    {
+      "feature": "BILL_AMT2",
+      "type": "numeric",
+      "measure": "psi",
+      "threshold": 0.2,
+      "week_1": 0.0039,
+      "week_2": 0.0033,
+      "week_1_drifted": false,
+      "week_2_drifted": false
+    },
+    {
+      "feature": "BILL_AMT3",
+      "type": "numeric",
+      "measure": "psi",
+      "threshold": 0.2,
+      "week_1": 0.0048,
+      "week_2": 0.0041,
+      "week_1_drifted": false,
+      "week_2_drifted": false
+    },
+    {
+      "feature": "BILL_AMT4",
+      "type": "numeric",
+      "measure": "psi",
+      "threshold": 0.2,
+      "week_1": 0.0045,
+      "week_2": 0.0045,
+      "week_1_drifted": false,
+      "week_2_drifted": false
+    },
+    {
+      "feature": "BILL_AMT5",
+      "type": "numeric",
+      "measure": "psi",
+      "threshold": 0.2,
+      "week_1": 0.0037,
+      "week_2": 0.0036,
+      "week_1_drifted": false,
+      "week_2_drifted": false
+    },
+    {
+      "feature": "BILL_AMT6",
+      "type": "numeric",
+      "measure": "psi",
+      "threshold": 0.2,
+      "week_1": 0.0051,
+      "week_2": 0.0042,
+      "week_1_drifted": false,
+      "week_2_drifted": false
+    },
+    {
+      "feature": "PAY_AMT1",
+      "type": "numeric",
+      "measure": "psi",
+      "threshold": 0.2,
+      "week_1": 0.0021,
+      "week_2": 0.0082,
+      "week_1_drifted": false,
+      "week_2_drifted": false
+    },
+    {
+      "feature": "PAY_AMT2",
+      "type": "numeric",
+      "measure": "psi",
+      "threshold": 0.2,
+      "week_1": 0.001,
+      "week_2": 0.0054,
+      "week_1_drifted": false,
+      "week_2_drifted": false
+    },
+    {
+      "feature": "PAY_AMT3",
+      "type": "numeric",
+      "measure": "psi",
+      "threshold": 0.2,
+      "week_1": 0.003,
+      "week_2": 0.0042,
+      "week_1_drifted": false,
+      "week_2_drifted": false
+    },
+    {
+      "feature": "PAY_AMT4",
+      "type": "numeric",
+      "measure": "psi",
+      "threshold": 0.2,
+      "week_1": 0.002,
+      "week_2": 0.0032,
+      "week_1_drifted": false,
+      "week_2_drifted": false
+    },
+    {
+      "feature": "PAY_AMT5",
+      "type": "numeric",
+      "measure": "psi",
+      "threshold": 0.2,
+      "week_1": 0.0017,
+      "week_2": 0.0046,
+      "week_1_drifted": false,
+      "week_2_drifted": false
+    },
+    {
+      "feature": "PAY_AMT6",
+      "type": "numeric",
+      "measure": "psi",
+      "threshold": 0.2,
+      "week_1": 0.0035,
+      "week_2": 0.0014,
+      "week_1_drifted": false,
+      "week_2_drifted": false
+    },
+    {
+      "feature": "EDUCATION",
+      "type": "categorical",
+      "measure": "frequency_gap",
+      "threshold": 0.05,
+      "week_1": 0.0136,
+      "week_2": 0.019,
+      "week_1_drifted": false,
+      "week_2_drifted": false
+    }
+  ],
+  "conclusion": "Contrôle négatif (week_1) : NO_DRIFT (0/21 variables). Scénario incident (week_2) : ALERT (2/21 variables : LIMIT_BAL, PAY_0). La détection distingue bien les deux situations ; l'incident se concentre sur : historique_de_paiement, profil_client. Une dérive des entrées ne prouve pas une baisse de performance : les labels de la semaine 2 doivent être mesurés avant toute décision sur le modèle."
+}
