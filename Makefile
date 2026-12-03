@@ -145,3 +145,6 @@ operational-metrics:
 	uv run --locked python -m credit_risk_ml.monitoring.operational --scenario $(SCENARIO)
 
 -include observability/observability.mk
+
+monitor:
+	uv run --locked python -m credit_risk_ml.monitoring.drift

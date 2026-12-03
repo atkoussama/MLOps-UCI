@@ -25,3 +25,35 @@ decisions:                      # action recommandée quand l'alerte est levée
   availability: "Enquêter sur l'indisponibilité ; rollback si elle suit une release."
   invalid_input_rate: "Contacter le producteur des données : le contrat d'entrée n'est pas respecté."
   positive_rate_shift: "Lancer l'analyse de dérive (make monitor) avant toute décision sur le modèle."
+
+# --- Dérive des données d'entrée (P2.3) : détectée SANS labels, car ils arrivent en retard ---
+drift:
+  reference: data/raw/credit.csv         # données de construction du modèle (train + test)
+  batches:                               # lots de production à comparer à la référence
+    week_1: data/production/week_1.csv   # contrôle négatif : semaine stable
+    week_2: data/production/week_2.csv   # scénario incident : ralentissement économique
+  features:                              # la cible et les colonnes exclues (D2) n'y figurent jamais
+    numeric: [LIMIT_BAL, AGE, PAY_0, PAY_2, PAY_3, PAY_4, PAY_5, PAY_6,
+              BILL_AMT1, BILL_AMT2, BILL_AMT3, BILL_AMT4, BILL_AMT5, BILL_AMT6,
+              PAY_AMT1, PAY_AMT2, PAY_AMT3, PAY_AMT4, PAY_AMT5, PAY_AMT6]
+    categorical: [EDUCATION]
+  measures:                              # une mesure et un seuil par type de variable
+    numeric:
+      name: psi                          # Population Stability Index
+      threshold: 0.2                     # < 0.1 stable ; 0.1 à 0.2 modéré ; >= 0.2 dérive
+      bins: 10                           # déciles de la référence (variables continues)
+      max_discrete_values: 12            # au plus 12 valeurs distinctes : une classe par valeur (PAY_x)
+    categorical:
+      name: frequency_gap                # plus grand écart de fréquence sur une modalité
+      threshold: 0.05                    # 5 points de pourcentage
+  alert_rule:                            # règle contre l'alert fatigue
+    min_drifted_features: 2              # >= 2 variables en dérive : ALERT ; une seule : WATCH
+  groups:                                # regroupement pour lire l'incident par famille
+    historique_de_paiement: [PAY_0, PAY_2, PAY_3, PAY_4, PAY_5, PAY_6]
+    montants_factures: [BILL_AMT1, BILL_AMT2, BILL_AMT3, BILL_AMT4, BILL_AMT5, BILL_AMT6]
+    montants_payes: [PAY_AMT1, PAY_AMT2, PAY_AMT3, PAY_AMT4, PAY_AMT5, PAY_AMT6]
+    profil_client: [LIMIT_BAL, AGE, EDUCATION]
+  statuses:                              # décision associée à chaque statut
+    NO_DRIFT: "Aucune action : poursuivre la surveillance hebdomadaire."
+    WATCH: "Une seule variable dérive : surveiller et revoir à la prochaine revue, sans alerte."
+    ALERT: "Plusieurs variables dérivent : attendre les labels, mesurer la performance, puis décider (action.json)."

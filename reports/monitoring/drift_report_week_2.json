@@ -1,0 +1,277 @@
+{
+  "timestamp": "2026-12-03T09:05:02.619+00:00",
+  "batch": "week_2",
+  "source": "data/production/week_2.csv",
+  "batch_rows": 3000,
+  "owner": "Akram AL OUMAMI",
+  "review_frequency": "hebdomadaire",
+  "config_sha256": "6be23c51c947eee993c1fa5a46925967e6dcc275ddd37a0e53e71c4bf7a7d390",
+  "reference": {
+    "path": "data/raw/credit.csv",
+    "rows": 24000,
+    "sha256": "52f615df72f2fae3ebc40c83a69e74467b543892d083f2290623bb98a077472d"
+  },
+  "features": [
+    {
+      "feature": "LIMIT_BAL",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.5134,
+      "threshold": 0.2,
+      "drifted": true,
+      "ks_statistic": 0.1858,
+      "reference_mean": 167364.667,
+      "batch_mean": 118962.125
+    },
+    {
+      "feature": "AGE",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.0046,
+      "threshold": 0.2,
+      "drifted": false,
+      "ks_statistic": 0.0172,
+      "reference_mean": 35.433,
+      "batch_mean": 35.64
+    },
+    {
+      "feature": "PAY_0",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.5222,
+      "threshold": 0.2,
+      "drifted": true,
+      "ks_statistic": 0.3271,
+      "reference_mean": -0.014,
+      "batch_mean": 0.775
+    },
+    {
+      "feature": "PAY_2",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.0048,
+      "threshold": 0.2,
+      "drifted": false,
+      "ks_statistic": 0.0105,
+      "reference_mean": -0.134,
+      "batch_mean": -0.15
+    },
+    {
+      "feature": "PAY_3",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.0025,
+      "threshold": 0.2,
+      "drifted": false,
+      "ks_statistic": 0.0159,
+      "reference_mean": -0.167,
+      "batch_mean": -0.189
+    },
+    {
+      "feature": "PAY_4",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.0031,
+      "threshold": 0.2,
+      "drifted": false,
+      "ks_statistic": 0.0177,
+      "reference_mean": -0.221,
+      "batch_mean": -0.247
+    },
+    {
+      "feature": "PAY_5",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.0028,
+      "threshold": 0.2,
+      "drifted": false,
+      "ks_statistic": 0.0132,
+      "reference_mean": -0.27,
+      "batch_mean": -0.278
+    },
+    {
+      "feature": "PAY_6",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.0032,
+      "threshold": 0.2,
+      "drifted": false,
+      "ks_statistic": 0.0134,
+      "reference_mean": -0.293,
+      "batch_mean": -0.304
+    },
+    {
+      "feature": "BILL_AMT1",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.0036,
+      "threshold": 0.2,
+      "drifted": false,
+      "ks_statistic": 0.0191,
+      "reference_mean": 51100.502,
+      "batch_mean": 49592.27
+    },
+    {
+      "feature": "BILL_AMT2",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.0033,
+      "threshold": 0.2,
+      "drifted": false,
+      "ks_statistic": 0.0225,
+      "reference_mean": 49012.268,
+      "batch_mean": 47590.261
+    },
+    {
+      "feature": "BILL_AMT3",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.0041,
+      "threshold": 0.2,
+      "drifted": false,
+      "ks_statistic": 0.0219,
+      "reference_mean": 46861.88,
+      "batch_mean": 45467.132
+    },
+    {
+      "feature": "BILL_AMT4",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.0045,
+      "threshold": 0.2,
+      "drifted": false,
+      "ks_statistic": 0.0227,
+      "reference_mean": 43156.661,
+      "batch_mean": 41565.355
+    },
+    {
+      "feature": "BILL_AMT5",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.0036,
+      "threshold": 0.2,
+      "drifted": false,
+      "ks_statistic": 0.0202,
+      "reference_mean": 40164.413,
+      "batch_mean": 38948.81
+    },
+    {
+      "feature": "BILL_AMT6",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.0042,
+      "threshold": 0.2,
+      "drifted": false,
+      "ks_statistic": 0.0185,
+      "reference_mean": 38675.98,
+      "batch_mean": 37807.529
+    },
+    {
+      "feature": "PAY_AMT1",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.0082,
+      "threshold": 0.2,
+      "drifted": false,
+      "ks_statistic": 0.0288,
+      "reference_mean": 5623.556,
+      "batch_mean": 5717.201
+    },
+    {
+      "feature": "PAY_AMT2",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.0054,
+      "threshold": 0.2,
+      "drifted": false,
+      "ks_statistic": 0.0313,
+      "reference_mean": 5879.975,
+      "batch_mean": 6369.186
+    },
+    {
+      "feature": "PAY_AMT3",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.0042,
+      "threshold": 0.2,
+      "drifted": false,
+      "ks_statistic": 0.0315,
+      "reference_mean": 5215.778,
+      "batch_mean": 5029.28
+    },
+    {
+      "feature": "PAY_AMT4",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.0032,
+      "threshold": 0.2,
+      "drifted": false,
+      "ks_statistic": 0.0227,
+      "reference_mean": 4790.332,
+      "batch_mean": 4755.808
+    },
+    {
+      "feature": "PAY_AMT5",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.0046,
+      "threshold": 0.2,
+      "drifted": false,
+      "ks_statistic": 0.0266,
+      "reference_mean": 4769.942,
+      "batch_mean": 4908.967
+    },
+    {
+      "feature": "PAY_AMT6",
+      "type": "numeric",
+      "measure": "psi",
+      "value": 0.0014,
+      "threshold": 0.2,
+      "drifted": false,
+      "ks_statistic": 0.0092,
+      "reference_mean": 5229.905,
+      "batch_mean": 5041.598
+    },
+    {
+      "feature": "EDUCATION",
+      "type": "categorical",
+      "measure": "frequency_gap",
+      "value": 0.019,
+      "threshold": 0.05,
+      "drifted": false
+    }
+  ],
+  "summary": {
+    "status": "ALERT",
+    "tested": 21,
+    "drifted_count": 2,
+    "drifted_features": [
+      "LIMIT_BAL",
+      "PAY_0"
+    ],
+    "groups": {
+      "historique_de_paiement": {
+        "size": 6,
+        "drifted": [
+          "PAY_0"
+        ]
+      },
+      "montants_factures": {
+        "size": 6,
+        "drifted": []
+      },
+      "montants_payes": {
+        "size": 6,
+        "drifted": []
+      },
+      "profil_client": {
+        "size": 3,
+        "drifted": [
+          "LIMIT_BAL"
+        ]
+      }
+    },
+    "rule": "ALERT si au moins 2 variables dérivent ; une seule : WATCH",
+    "decision": "Plusieurs variables dérivent : attendre les labels, mesurer la performance, puis décider (action.json)."
+  }
+}
