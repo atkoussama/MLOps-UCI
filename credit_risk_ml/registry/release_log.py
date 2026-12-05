@@ -12,7 +12,7 @@ import os
 from datetime import UTC, datetime
 from pathlib import Path
 
-REPORTS = Path("reports")
+REPORTS = Path(os.environ.get("RELEASE_REPORTS_DIR", "reports"))  # réglable (démo, tests)
 HISTORY = REPORTS / "release_history.jsonl"
 
 

@@ -156,3 +156,5 @@ action:
 	uv run --locked python -m credit_risk_ml.monitoring.action
 
 -include retraining.mk
+
+-include demo.mk
