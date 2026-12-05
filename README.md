@@ -165,8 +165,10 @@ Preuves : [matrice](docs/matrice_preuves.md) et [rapport](docs/rapport_final.md)
 - [x] Tests, validation et quality gate
 - [x] API de prédiction
 - [x] Docker et CI
-- [ ] Monitoring, dérive et feedback
-- [ ] Release, promotion et rollback
+- [x] Monitoring, dérive et feedback
+- [x] Release, promotion et rollback
+
+Guide d'exploitation de la partie « promouvoir et opérer » : [docs/guide_p2.md](docs/guide_p2.md). Démonstration : `make demo`.
 
 <a id="limites"></a>
 

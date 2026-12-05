@@ -21,7 +21,9 @@ LOCK = threading.Lock()
 PREDICTIONS = "predictions.jsonl"
 HTTP_EVENTS = "http_events.jsonl"
 RUNS = "runs.jsonl"
-HTTP_SKIP = frozenset({"/metrics", "/health", "/v1/metrics", "/v1/health"})  # bruit de sondes
+HTTP_SKIP = frozenset({  # sondes et vérifications : du bruit pour les statistiques
+    "/metrics", "/health", "/model-info", "/v1/metrics", "/v1/health", "/v1/model-info",
+})
 
 
 def monitoring_dir() -> Path:

@@ -53,9 +53,9 @@ def test_entree_refusee_422_n_ecrit_aucune_prediction(client):
     assert events[-1]["status_code"] == 422 and events[-1]["input_valid"] is False
 
 
-def test_sondes_health_et_metrics_ne_sont_pas_journalisees(client):
-    client.get("/health")
-    client.get("/metrics")
+def test_sondes_et_verifications_ne_sont_pas_journalisees(client):
+    for path in ("/health", "/metrics", "/model-info"):
+        client.get(path)
     assert lines(journal.HTTP_EVENTS) == []
 
 
