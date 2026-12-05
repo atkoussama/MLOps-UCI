@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-12-05T11:36:16+00:00",
+  "model_name": "credit-default",
+  "selection_decision": "KEEP_CHAMPION",
+  "champion_version": "2",
+  "challenger_version": "3",
+  "selection_reasons": [
+    "gain de coût insuffisant : -0.0002 (minimum 0.02)"
+  ],
+  "decision": "KEEP_CHAMPION",
+  "alias_changed": false
+}

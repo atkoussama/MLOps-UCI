@@ -1,0 +1,67 @@
+{
+  "candidate": "D",
+  "created_at": "2026-12-05T11:33:51+00:00",
+  "git_commit": "6e8abf149342ed49a172fff1fccf14401f6455df",
+  "git_dirty": false,
+  "data_sha256": "52f615df72f2fae3ebc40c83a69e74467b543892d083f2290623bb98a077472d",
+  "feedback_sha256": {
+    "train": "be8354130de9e4578f2b176b335013bb214142f4b397d23a7da35c8fc8e6d259",
+    "validation": "9073d2dc779f27791f4919b006086d2bbb970c9c30dbe0e7980a77a4ed3c88be"
+  },
+  "retrained_from": "B",
+  "config_sha256": "103386b7b2ea2e98991c066e36a6ff2de61cca4eda08feb917f28c7b51e1b246",
+  "code_sha256": "b2206868bc38e642978eb830264ee807f1a54de5cbb86ee2871cc8b8cd5080cf",
+  "lock_sha256": "a03e035df0a65f42f58b885a2d8d7fc2b6d62249121c81f98a9a9c69467240f2",
+  "model_sha256": "37e9263400b2bae525537792555b13ba680ef8ebb385b1d6dac372593c4b0737",
+  "seed": 42,
+  "fit_rows": 16260,
+  "decision_threshold": 0.18,
+  "features": {
+    "numeric": [
+      "LIMIT_BAL",
+      "AGE",
+      "PAY_0",
+      "PAY_2",
+      "PAY_3",
+      "PAY_4",
+      "PAY_5",
+      "PAY_6",
+      "BILL_AMT1",
+      "BILL_AMT2",
+      "BILL_AMT3",
+      "BILL_AMT4",
+      "BILL_AMT5",
+      "BILL_AMT6",
+      "PAY_AMT1",
+      "PAY_AMT2",
+      "PAY_AMT3",
+      "PAY_AMT4",
+      "PAY_AMT5",
+      "PAY_AMT6"
+    ],
+    "categorical": [
+      "EDUCATION"
+    ]
+  },
+  "model": {
+    "type": "random_forest",
+    "n_estimators": 200,
+    "max_depth": 8,
+    "min_samples_leaf": 20
+  },
+  "metrics": {
+    "threshold": 0.18,
+    "accuracy": 0.7077083333333334,
+    "precision": 0.4062671797691039,
+    "recall": 0.6958568738229756,
+    "f1": 0.5130163137799375,
+    "tn": 2658,
+    "fp": 1080,
+    "fn": 323,
+    "tp": 739,
+    "cost_per_client": 0.5614583333333333
+  },
+  "model_path": "candidates/D/model.joblib",
+  "run_id": "4dea84662f0c49ef86163b4d0d0fbea1",
+  "model_uri": "models:/m-4db63a97f2f14decbe0ac567fd7d51bb"
+}

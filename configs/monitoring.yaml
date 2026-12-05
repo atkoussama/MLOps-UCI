@@ -96,7 +96,16 @@ action:
 
 # --- Ré-entraînement (P2.4) ---
 retraining:
-  feedback_split: {train_share: 0.5, seed: 42}   # moitié des lignes étiquetées entraîne, moitié sert de contrôle
+  candidate: D                           # nouveau candidat ; mêmes hyperparamètres que le champion B
+  based_on: B
+  feedback_split:                        # les labels de la semaine 2 sont répartis en trois parts disjointes
+    train_share: 0.5                     # moitié des lignes étiquetées : entraînement + validation
+    validation_share: 0.4                # dont 40 % ajoutés à la validation (choix du seuil)
+    seed: 42                             # l'autre moitié = contrôle (holdout), jamais vue à l'entraînement
+  files:
+    train: data/feedback/week_2_train.csv
+    validation: data/feedback/week_2_validation.csv
+    holdout: data/feedback/week_2_holdout.csv
   success_criteria:
-    gate: ACCEPT                                 # le quality gate (jeu de test d'origine) doit accepter
-    holdout_cost_gain: 0.02                      # gain de coût par client sur le contrôle de la semaine 2
+    gate: ACCEPT                         # le quality gate (jeu de test d'origine) doit accepter
+    holdout_cost_gain: 0.02              # gain de coût par client sur le contrôle de la semaine 2
