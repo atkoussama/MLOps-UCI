@@ -1,0 +1,73 @@
+{
+  "timestamp": "2026-12-05T11:34:20.977+00:00",
+  "holdout_rows": 1500,
+  "champion": {
+    "candidate": "B",
+    "version": "2",
+    "threshold": 0.18,
+    "holdout_metrics": {
+      "threshold": 0.18,
+      "accuracy": 0.5933,
+      "precision": 0.3227,
+      "recall": 0.7674,
+      "f1": 0.4544,
+      "tn": 636,
+      "fp": 533,
+      "fn": 77,
+      "tp": 254,
+      "cost_per_client": 0.612,
+      "predicted_positive_rate": 0.5247
+    },
+    "test_metrics": {
+      "recall": 0.6968,
+      "precision": 0.4057,
+      "f1": 0.5128,
+      "cost_per_client": 0.5613
+    }
+  },
+  "retrained": {
+    "candidate": "D",
+    "threshold": 0.18,
+    "holdout_metrics": {
+      "threshold": 0.18,
+      "accuracy": 0.608,
+      "precision": 0.3307,
+      "recall": 0.7583,
+      "f1": 0.4606,
+      "tn": 661,
+      "fp": 508,
+      "fn": 80,
+      "tp": 251,
+      "cost_per_client": 0.6053,
+      "predicted_positive_rate": 0.506
+    },
+    "gate_decision": "ACCEPT",
+    "test_metrics": {
+      "recall": 0.6959,
+      "precision": 0.4063,
+      "f1": 0.513,
+      "cost_per_client": 0.5615
+    }
+  },
+  "holdout_cost_gain": 0.0067,
+  "criteria": {
+    "gate": "ACCEPT",
+    "holdout_cost_gain": 0.02
+  },
+  "status": "INSUFFICIENT",
+  "checks": [
+    {
+      "rule": "gate",
+      "expected": "ACCEPT",
+      "value": "ACCEPT",
+      "passed": true
+    },
+    {
+      "rule": "holdout_cost_gain",
+      "expected": ">= 0.02",
+      "value": 0.0067,
+      "passed": false
+    }
+  ],
+  "interpretation": "Le ré-entraînement n'améliore pas assez le modèle : les labels n'ont pas changé, ce sont les entrées (PAY_0, LIMIT_BAL) qui ont changé ; le modèle ne peut pas retrouver l'information perdue. Piste : enquêter sur la qualité des données en amont avant toute promotion."
+}

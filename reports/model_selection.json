@@ -1,20 +1,8 @@
 {
-  "timestamp": "2026-11-30T22:13:28+00:00",
+  "timestamp": "2026-12-05T11:35:54+00:00",
   "model_name": "credit-default",
   "policy_sha256": "f7869d16fdcf6e2900dad25ec38bedc808201b123d16d0a917adccdb832497cc",
   "champion": {
-    "version": "1",
-    "candidate": "A",
-    "model_sha256": "0a2692caabd340e72a6d6d951c42213eca153dcead40099703cd69f8abc34df0",
-    "gate_decision": "ACCEPT",
-    "precision": 0.37568455640744797,
-    "recall": 0.6459510357815442,
-    "f1": 0.47506925207756234,
-    "cost_per_client": 0.6291666666666667,
-    "latency_p50_ms": 8.81,
-    "latency_p95_ms": 13.47
-  },
-  "challenger": {
     "version": "2",
     "candidate": "B",
     "model_sha256": "57c5240553c57c3a7403df646dc1b1bbe8efb3047ccb3b062182b71f1008a1ab",
@@ -23,13 +11,24 @@
     "recall": 0.696798493408663,
     "f1": 0.5128205128205128,
     "cost_per_client": 0.56125,
-    "latency_p50_ms": 27.45,
-    "latency_p95_ms": 33.53
+    "latency_p50_ms": 22.67,
+    "latency_p95_ms": 45.35
   },
-  "decision": "PROMOTE",
+  "challenger": {
+    "version": "3",
+    "candidate": "D",
+    "model_sha256": "37e9263400b2bae525537792555b13ba680ef8ebb385b1d6dac372593c4b0737",
+    "gate_decision": "ACCEPT",
+    "precision": 0.4062671797691039,
+    "recall": 0.6958568738229756,
+    "f1": 0.5130163137799375,
+    "cost_per_client": 0.5614583333333333,
+    "latency_p50_ms": 23.3,
+    "latency_p95_ms": 43.26
+  },
+  "decision": "KEEP_CHAMPION",
   "reasons": [
-    "gain de coût 0.0679 >= 0.02",
-    "variation de recall 0.0508 >= -0.01"
+    "gain de coût insuffisant : -0.0002 (minimum 0.02)"
   ],
   "checks": [
     {
@@ -41,28 +40,28 @@
     {
       "rule": "min_recall",
       "limit": 0.6,
-      "value": 0.696798493408663,
+      "value": 0.6958568738229756,
       "passed": true
     },
     {
       "rule": "min_f1",
       "limit": 0.46,
-      "value": 0.5128205128205128,
+      "value": 0.5130163137799375,
       "passed": true
     },
     {
       "rule": "max_cost_per_client",
       "limit": 0.66,
-      "value": 0.56125,
+      "value": 0.5614583333333333,
       "passed": true
     },
     {
       "rule": "max_latency_p95_ms",
       "limit": 100,
-      "value": 33.53,
+      "value": 43.26,
       "passed": true
     }
   ],
-  "cost_gain": 0.0679,
-  "recall_gain": 0.0508
+  "cost_gain": -0.0002,
+  "recall_gain": -0.0009
 }
