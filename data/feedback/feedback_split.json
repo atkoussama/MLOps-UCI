@@ -1,0 +1,20 @@
+{
+  "train": {
+    "path": "data/feedback/week_2_train.csv",
+    "rows": 900,
+    "positive_rate": 0.2211,
+    "sha256": "be8354130de9e4578f2b176b335013bb214142f4b397d23a7da35c8fc8e6d259"
+  },
+  "validation": {
+    "path": "data/feedback/week_2_validation.csv",
+    "rows": 600,
+    "positive_rate": 0.2217,
+    "sha256": "9073d2dc779f27791f4919b006086d2bbb970c9c30dbe0e7980a77a4ed3c88be"
+  },
+  "holdout": {
+    "path": "data/feedback/week_2_holdout.csv",
+    "rows": 1500,
+    "positive_rate": 0.2207,
+    "sha256": "16343586d6462a16e98996a2095c9ba3ced611bbf2f09c22b36a5f4d3e67bc6e"
+  }
+}

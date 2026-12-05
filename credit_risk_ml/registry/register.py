@@ -48,7 +48,7 @@ def find_version(client, sha: str):
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("candidate", choices=["A", "B", "C"])
+    parser.add_argument("candidate", choices=["A", "B", "C", "D"])
     parser.add_argument("--alias", choices=list(ALIASES), default="challenger")
     args = parser.parse_args()
     folder = Path("candidates") / args.candidate
